@@ -91,7 +91,7 @@ def round_trip(key, message):
 Message = load_lmv2().Message
 ```
 
-`common.py` gọi thư viện codec trong thư mục `lmv2/host` của gateway. Hàm giải mã kiểm tra độ dài, CRC, phiên bản, Network ID và xác thực AES‑CCM. Khóa thật lấy từ cấu hình cấp phát của mạng tại nơi tích hợp. [Mã nguồn codec](../lmv2/host/protocol.py)
+`app/common.py` gọi thư viện codec trong thư mục `app/lmv2/host` của gateway. Hàm giải mã kiểm tra độ dài, CRC, phiên bản, Network ID và xác thực AES‑CCM. Khóa thật lấy từ cấu hình cấp phát của mạng tại nơi tích hợp. [Mã nguồn codec](../app/lmv2/host/protocol.py)
 
 WB26 nhận khung LMv2 qua UART dạng hex và tạo lớp bao RF của modem. Adapter Ra‑01SH qua SPI đóng và tách lớp bao đã đo được, gồm `0x68`, địa chỉ quảng bá 8 byte `0xFF`, khung LMv2, rồi `0xFF`. Các phép thử phần cứng dùng 922 MHz, SF7 và BW125 kHz. Adapter mới cần khớp thông số RF và lớp bao của gateway, đồng thời chuyển chính xác khung LMv2 vào lõi node. Sau đó cấp ID riêng, Network ID và khóa trước khi thử `JOIN`, `STATUS`, `SAMPLE` và `INTERVAL`.
 

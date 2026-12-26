@@ -1,7 +1,8 @@
 @echo off
 setlocal
-pushd "%~dp0" || exit /b 1
-python wb26_cli.py --port COM10 --frequency 922000000 --interactive %*
+pushd "%~dp0app" || exit /b 1
+set "PYTHONUTF8=1"
+python launch.py %*
 set "gateway_status=%ERRORLEVEL%"
 popd
 if not "%gateway_status%"=="0" pause

@@ -6,8 +6,11 @@ from pathlib import Path
 import secrets
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "Node1_GateWays/lmv2/host/provisioning.json"
-LEGACY_CONFIG = ROOT / "Task3_LoRa_Mesh_29-11-2026/host/provisioning.json"
+CONFIG = ROOT / "Node1_GateWays/app/lmv2/host/provisioning.json"
+PREVIOUS_CONFIGS = (
+    ROOT / "Node1_GateWays/lmv2/host/provisioning.json",
+    ROOT / "Task3_LoRa_Mesh_29-11-2026/host/provisioning.json",
+)
 C562_PROFILES = ROOT / "Node2/firmware/app/profiles"
 L476_PROFILES = ROOT / "Node3/include/profiles"
 ROLES = {2: "relay", 3: "relay", 4: "end", 5: "end", 6: "relay"}
@@ -38,11 +41,11 @@ def main():
     if args.role and args.id is None:
         parser.error("--role requires --id")
 
-    if CONFIG.is_file():
-        config = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
-    elif LEGACY_CONFIG.is_file():
-        config = json.loads(LEGACY_CONFIG.read_text(encoding="utf-8-sig"))
-        print("Reused the local network configuration from the previous layout.")
+    existing = next((path for path in (CONFIG, *PREVIOUS_CONFIGS) if path.is_file()), None)
+    if existing is not None:
+        config = json.loads(existing.read_text(encoding="utf-8-sig"))
+        if existing != CONFIG:
+            print("Reused the local network configuration from the previous layout.")
     else:
         config = json.loads(CONFIG.with_name("provisioning.example.json").read_text(encoding="utf-8"))
         config["network_key"] = secrets.token_hex(16)

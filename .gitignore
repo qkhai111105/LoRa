@@ -4,6 +4,10 @@ __pycache__/
 .pio/
 build/
 .pytest_cache/
+/Node1_GateWays/app/data/
+/Node1_GateWays/app/logs/
+/Node1_GateWays/app/lmv2/logs/
+/Node1_GateWays/app/lmv2/host/provisioning.json
 /Node1_GateWays/data/
 /Node1_GateWays/logs/
 /Node1_GateWays/lmv2/logs/

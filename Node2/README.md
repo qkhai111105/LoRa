@@ -1,6 +1,6 @@
 # Node 2 · STM32C562 + WB26
 
-Firmware trong [firmware/](firmware/) chạy trên NUCLEO‑C562RE, đọc nhiệt độ chip và giao tiếp UART với WB26. Bản demo dùng ID 2 và cấu hình relay để chuyển tiếp gói LoRa từ Node 3 đến gateway.
+Firmware trong [firmware/](firmware/) chạy trên NUCLEO‑C562RE, đọc nhiệt độ chip và giao tiếp UART với WB26. Node dùng ID 2 và cấu hình relay để chuyển tiếp gói LoRa từ Node 3 đến gateway.
 
 ## Build và nạp
 

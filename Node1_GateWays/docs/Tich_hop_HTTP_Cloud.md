@@ -10,7 +10,7 @@ WB26 + STM32 hoặc Ra-01SH + STM32
         Server IoT ↔ Dashboard hoặc ứng dụng
 ```
 
-Trên máy thử, `Chay_Platform.cmd` mở gateway và server HTTP tại `127.0.0.1:8765`. Đây là cấu hình đã dùng để kiểm tra truyền nhận hai chiều và lưu đệm khi server gián đoạn. Khi có server đích triển khai hợp đồng dưới đây, chạy riêng `python bridge.py --port COM10 --server https://iot.example.test --gateway-id gateway-1` và thay tên miền ví dụ bằng địa chỉ thật. HTTP/REST là giao diện triển khai của prototype. Hệ thống MQTT có thể dùng một dịch vụ tích hợp để đọc sự kiện HTTP, ánh xạ sang topic và gửi lệnh qua API.
+Trên máy thử, `Node1_GateWays\Chay_Gateway.cmd` mở gateway và server HTTP tại `127.0.0.1:8765`. Đây là cấu hình đã dùng để kiểm tra truyền nhận hai chiều và lưu đệm khi server gián đoạn. Khi có server đích triển khai hợp đồng dưới đây, chạy riêng `python Node1_GateWays/app/bridge.py --port COM10 --server https://iot.example.test --gateway-id gateway-1` từ thư mục gốc rồi thay tên miền ví dụ bằng địa chỉ thật. HTTP/REST là giao diện triển khai của prototype. Hệ thống MQTT có thể dùng một dịch vụ tích hợp để đọc sự kiện HTTP, ánh xạ sang topic và gửi lệnh qua API.
 
 ## Hợp đồng gateway với server
 
