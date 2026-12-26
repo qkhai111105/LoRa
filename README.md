@@ -20,7 +20,6 @@ Gateway 1 · WB26 + PC → SQLite → HTTP server → dashboard
 | Thư mục | Nội dung |
 |---|---|
 | [LoRa_Platform_Task4_7](LoRa_Platform_Task4_7/) | Gateway PC, dashboard, server HTTP, cầu nối SQLite, công cụ đo RF và kiểm thử Python |
-| [Task3_LoRa_Mesh_29-11-2026](Task3_LoRa_Mesh_29-11-2026/) | Firmware STM32C562 + WB26, lõi LMv2 trên PC, công cụ cấp cấu hình cục bộ và mô phỏng |
 | [Ra01H_WB26_Gateway](Ra01H_WB26_Gateway/) | Firmware STM32L476 + Ra‑01SH trong `node/` và chương trình chẩn đoán radio của gateway |
 | [Bao_cao](Bao_cao/) | Báo cáo tổng hợp, báo cáo theo task, hướng dẫn kỹ thuật và phiếu bàn giao |
 | [Tai_lieu_hang](Tai_lieu_hang/) | Danh mục tài liệu gốc để đối chiếu phần cứng, lệnh AT và thư viện |
