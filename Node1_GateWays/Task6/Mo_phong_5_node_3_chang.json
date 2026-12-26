@@ -1,0 +1,73 @@
+{
+  "mode": "SIMULATION_NO_RF",
+  "devices_including_gateway": 6,
+  "end_relay_nodes": 5,
+  "physical_radios_used": 0,
+  "all_nodes_registered_before_failure": true,
+  "maximum_delivered_hops": 3,
+  "failed_relay": 2,
+  "alternate_relay": 6,
+  "recovery_s": 22.85,
+  "recovered_trace": [
+    {
+      "time": 100.09999999999646,
+      "tx": 4,
+      "src": 4,
+      "dst": 1,
+      "next": 3,
+      "seq": 16,
+      "attempt": 0,
+      "hops": 0,
+      "kind": 5
+    },
+    {
+      "time": 100.19999999999645,
+      "tx": 3,
+      "src": 4,
+      "dst": 1,
+      "next": 2,
+      "seq": 16,
+      "attempt": 0,
+      "hops": 1,
+      "kind": 5
+    },
+    {
+      "time": 120.14999999999532,
+      "tx": 4,
+      "src": 4,
+      "dst": 1,
+      "next": 65535,
+      "seq": 16,
+      "attempt": 1,
+      "hops": 0,
+      "kind": 5
+    },
+    {
+      "time": 120.24999999999531,
+      "tx": 3,
+      "src": 4,
+      "dst": 1,
+      "next": 65535,
+      "seq": 16,
+      "attempt": 1,
+      "hops": 1,
+      "kind": 5
+    },
+    {
+      "time": 120.3499999999953,
+      "tx": 6,
+      "src": 4,
+      "dst": 1,
+      "next": 65535,
+      "seq": 16,
+      "attempt": 1,
+      "hops": 2,
+      "kind": 5
+    }
+  ],
+  "packet_count": 37,
+  "notes": [
+    "Virtual links have 100 ms delay",
+    "No RF collision, range or energy model"
+  ]
+}

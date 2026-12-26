@@ -23,6 +23,6 @@ Trang bản quyền của các manual yêu cầu Lierda cấp phép bằng văn 
 ## Thư viện và giao thức
 
 - **STM32CubeC5 HAL/CMSIS** hỗ trợ node C562. [STM32CubeC5](https://github.com/STMicroelectronics/STM32CubeC5)
-- **PlatformIO STM32 19.3.0 và RadioLib 7.6.0** hỗ trợ build và giao tiếp SPI trên node Ra‑01SH. [Cấu hình build của dự án](../Ra01H_WB26_Gateway/node/platformio.ini) · [PlatformIO STM32](https://github.com/platformio/platform-ststm32/releases/tag/v19.3.0) · [RadioLib](https://github.com/jgromes/RadioLib/releases/tag/7.6.0)
+- **PlatformIO STM32 19.3.0 và RadioLib 7.6.0** hỗ trợ build và giao tiếp SPI trên node Ra‑01SH. [Cấu hình build của Node 3](../Node3/platformio.ini) · [PlatformIO STM32](https://github.com/platformio/platform-ststm32/releases/tag/v19.3.0) · [RadioLib](https://github.com/jgromes/RadioLib/releases/tag/7.6.0)
 - **pySerial** cung cấp API cổng COM cho gateway. [Tài liệu API](https://pyserial.readthedocs.io/en/latest/pyserial_api.html)
-- **LoRa Alliance TS001‑1.0.4** là tài liệu để đối chiếu LoRaWAN. Hệ thống demo dùng LoRa Private với giao thức LMv2 của dự án. [Đặc tả LoRaWAN](https://resources.lora-alliance.org/document/ts001-1-0-4-lorawan-l2-1-0-4-specification) · [Đặc tả LMv2](../LoRa_Platform_Task4_7/docs/Protocol.md)
+- **LoRa Alliance TS001‑1.0.4** là tài liệu để đối chiếu LoRaWAN. Hệ thống demo dùng LoRa Private với giao thức LMv2 của dự án. [Đặc tả LoRaWAN](https://resources.lora-alliance.org/document/ts001-1-0-4-lorawan-l2-1-0-4-specification) · [Đặc tả LMv2](../Node1_GateWays/docs/Protocol.md)

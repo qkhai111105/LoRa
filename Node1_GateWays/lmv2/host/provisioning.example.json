@@ -1,0 +1,18 @@
+{
+  "network_id": 9729,
+  "gateway_id": 1,
+  "allowed_ids": [1, 2, 3, 4, 5, 6],
+  "radio_port": "COM10",
+  "debug_port": "COM12",
+  "interval_ms": 15000,
+  "ack_timeout_ms": 20000,
+  "join_retry_ms": 60000,
+  "join_transaction_ms": 120000,
+  "offline_timeout_ms": 90000,
+  "heartbeat_ms": 20000,
+  "tx_gap_ms": 350,
+  "tx_jitter_ms": 350,
+  "frequency_hz": 922000000,
+  "spreading_factor": 7,
+  "power_dbm": 2
+}

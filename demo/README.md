@@ -2,6 +2,14 @@
 
 Các tệp theo ngày ghi lại những lần đã chạy trên phần cứng. Bạn có thể mở bảng kết quả và ảnh trực tiếp trên GitHub.
 
+## Mở lại trên dashboard
+
+Trên Windows có Python 3.10 trở lên, chạy [Xem_Demo.cmd](../Xem_Demo.cmd) từ thư mục gốc. Trình duyệt sẽ mở [dashboard xem lại](http://127.0.0.1:8770/) với ba mẫu nhiệt độ, ba phản hồi ACK và tuyến gói 588. Chế độ này chỉ đọc JSON/JSONL đã ghi, không mở cổng COM. Nhấn Ctrl+C để đóng server.
+
+![Dashboard xem lại dữ liệu RF ngày 23/12/2026](2026-12-23/Dashboard_xem_lai_23-12-2026.png)
+
+## Kết quả theo ngày
+
 | Ngày | Ca demo | Kết quả | Bằng chứng |
 |---|---|---|---|
 | 23/12/2026 | Cùng lệnh `SAMPLE` cho hai node | Node 2 và Node 3 đều trả `ACK` mã 0. Nhiệt độ chip lần lượt là **26,73 °C** và **31,15 °C**. | [Kết quả](2026-12-23/Ket_qua_SAMPLE_2_node.json) · [Log RF](2026-12-23/RF_SAMPLE_2_node.jsonl) |
@@ -18,19 +26,16 @@ Trong bản công khai, một số DevEUI được thay bằng mã dạng `[DevE
 
 ## Kiểm tra phần mềm bằng máy tính
 
-Từ thư mục gốc, cài thư viện và tạo cấu hình cục bộ. Hai bộ kiểm thử chạy **42 bài kiểm thử phần mềm** bằng dữ liệu thử hoặc mô phỏng, không cần cổng COM.
+Từ thư mục gốc, cài thư viện và tạo cấu hình cục bộ. Hai bộ kiểm thử chạy **43 bài kiểm thử phần mềm** bằng dữ liệu thử hoặc mô phỏng, không cần cổng COM.
 
 ```powershell
-python -m pip install -r LoRa_Platform_Task4_7/requirements.txt
-python Task3_LoRa_Mesh_29-11-2026/tools/provision.py
+python -m pip install -r Node1_GateWays/requirements.txt
+python tools/provision.py
 
-Push-Location LoRa_Platform_Task4_7
+Push-Location Node1_GateWays
 python -m unittest discover -s tests
-Pop-Location
-
-Push-Location Task3_LoRa_Mesh_29-11-2026
-python -m unittest discover -s tests
+python -m unittest discover -s lmv2/tests
 Pop-Location
 ```
 
-Kết quả mô phỏng năm node và ba chặng nằm trong [báo cáo mô phỏng](../LoRa_Platform_Task4_7/Task6/Mo_phong_5_node_3_chang.json).
+Kết quả mô phỏng năm node và ba chặng nằm trong [báo cáo mô phỏng](../Node1_GateWays/Task6/Mo_phong_5_node_3_chang.json).

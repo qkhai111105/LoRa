@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>LoRa Mesh Gateway</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #182b27; background: #eff3f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #183a31; color: #fff; padding: 22px max(22px, calc((100% - 1196px) / 2)); }
+    h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); margin: 0; letter-spacing: -.035em; }
+    h2 { font-size: 1.15rem; margin: 0 0 .85rem; letter-spacing: -.012em; }
+    main { max-width: 1240px; margin: auto; padding: 22px; display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr); gap: 18px; align-items: start; }
+    section { background: #fff; border: 1px solid #d8e4dc; border-radius: 14px; padding: 17px; min-width: 0; }
+    .wide { grid-column: 1 / -1; }
+    .status { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; margin-top: 5px; font-size: .93rem; color: #d6eee0; }
+    .status #connection { border-radius: 999px; padding: 2px 10px; background: #36564c; color: #f7fffb; }
+    #connection.live { background: #a9ecc6; color: #17362a; }
+    #connection.replay { background: #f8e6b6; color: #503810; }
+    #connection.down { background: #ffddcf; color: #692e1b; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #e7eee9; vertical-align: top; }
+    th { color: #4d6359; font-weight: 600; font-size: .85rem; }
+    th:first-child, td:first-child { padding-left: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.empty { padding: 13px 0; color: #546762; }
+    .tag { display: inline-block; border-radius: 6px; padding: 1px 7px; background: #eef2ef; color: #3b5048; white-space: nowrap; }
+    .tag.online, .tag.succeeded { background: #dff3e6; color: #165737; }
+    .tag.failed, .tag.offline { background: #f9e9e2; color: #7a3021; }
+    .tag.running { background: #e4eff8; color: #224f6a; }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: end; }
+    label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+    label[hidden] { display: none; }
+    select, input, button { width: 100%; font: inherit; min-height: 40px; border-radius: 8px; padding: 7px 10px; }
+    select, input { border: 1px solid #9ab2a5; background: #fff; color: inherit; }
+    :focus-visible { outline: 3px solid #57a68a; outline-offset: 2px; }
+    button { cursor: pointer; color: #fff; background: #2c614d; border: 0; font-weight: 650; }
+    button:hover { background: #214d3e; }
+    button:disabled { cursor: default; opacity: .65; }
+    #form-message { grid-column: 1 / -1; font-size: .9rem; color: #476157; min-height: 1.4em; margin: 0; }
+    #form-message.error { color: #7a3021; }
+    #links { margin: 0; padding-left: 21px; color: #40584d; }
+    #links li + li { margin-top: 4px; }
+    small { color: #52665d; }
+    .recorded-route { margin: 0 0 .7rem; color: #183a31; font-weight: 650; }
+    .temperature-chart { margin: 0; display: grid; grid-template-columns: minmax(165px, 1fr) minmax(0, 2fr) minmax(74px, auto); align-items: center; gap: 12px 14px; font-variant-numeric: tabular-nums; }
+    .sample { display: contents; }
+    .sample-label small { display: block; }
+    .sample-track { position: relative; height: 4px; border-radius: 9px; background: #dce8e1; }
+    .sample-point { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: #23694c; }
+    .sample-point.relay { border-radius: 3px; background: #956415; }
+    .sample-value { justify-self: end; }
+    .chart-axis { grid-column: 2; display: flex; justify-content: space-between; color: #4d6359; font-size: .82rem; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 14px; gap: 12px; } section { padding: 14px; } }
+    @media (max-width: 520px) {
+      .temperature-chart { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+      .sample-track { grid-column: 1 / -1; grid-row: auto; order: 1; margin: 4px 8px 9px; }
+      .sample { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+      .sample-value { grid-column: 2; grid-row: 1; align-self: start; }
+      .chart-axis { grid-column: 1 / -1; margin: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LoRa Mesh Gateway</h1>
+    <div class="status"><span id="connection">Đang tải</span><span id="gateway-detail"></span></div>
+  </header>
+  <main>
+    <section aria-labelledby="nodes-title">
+      <h2 id="nodes-title">Node đang giám sát</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Node</th><th>Vai trò</th><th>Kết nối</th><th>Nhiệt độ chip</th><th>Số chặng</th><th>Chu kỳ</th><th>Lần đo gần nhất</th></tr></thead>
+          <tbody id="nodes"><tr><td class="empty" colspan="7">Đang chờ dữ liệu</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="topology-title">
+      <h2 id="topology-title">Liên kết Mesh ghi nhận</h2>
+      <p id="recorded-route" class="recorded-route" hidden></p>
+      <ul id="links"><li>Đang chờ thông tin từ gateway</li></ul>
+    </section>
+    <section class="wide" aria-labelledby="samples-title">
+      <h2 id="samples-title">Nhiệt độ chip đã ghi nhận</h2>
+      <div id="temperature-chart" class="temperature-chart" role="list" aria-label="Các mẫu nhiệt độ chip theo node">Đang tải số đo.</div>
+    </section>
+    <section id="send-section" class="wide" aria-labelledby="send-title">
+      <h2 id="send-title">Gửi lệnh đến node</h2>
+      <form id="send">
+        <label>ID node
+          <input type="number" id="node-id" required min="2" max="15" step="1" list="node-list">
+          <datalist id="node-list"></datalist>
+        </label>
+        <label>Lệnh
+          <select id="command"><option value="STATUS">STATUS — Hỏi trạng thái</option><option value="SAMPLE">SAMPLE — Yêu cầu đo</option><option value="INTERVAL">INTERVAL — Đặt chu kỳ</option></select>
+        </label>
+        <label id="value-label" hidden>Chu kỳ gửi (ms)
+          <input type="number" id="value" min="5000" max="3600000" step="1" value="60000">
+        </label>
+        <button type="submit" id="submit">Gửi lệnh</button>
+        <p id="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="wide" aria-labelledby="history-title">
+      <h2 id="history-title">Lịch sử lệnh và ACK</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Thời gian</th><th>Node</th><th>Lệnh</th><th>Trạng thái</th><th>Phản hồi</th></tr></thead>
+          <tbody id="history"><tr><td class="empty" colspan="5">Chưa có lệnh</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    const el = id => document.getElementById(id);
+    const timeFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle: 'short', timeStyle: 'medium'});
+    const replayTimeFormat = new Intl.DateTimeFormat('vi-VN', {dateStyle: 'short', timeStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh'});
+    const localClock = new Intl.DateTimeFormat('vi-VN', {timeStyle: 'medium'});
+    const replayClock = new Intl.DateTimeFormat('vi-VN', {timeStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh'});
+    const numberFormat = new Intl.NumberFormat('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    let refreshing = false;
+    let lastNodes = [];
+    let recording = null;
+    let refreshTimer;
+
+    async function api(route, payload) {
+      const settings = payload === undefined ? {} : {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      };
+      const response = await fetch('/api/v1/' + route, settings);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? 'Yêu cầu thất bại.');
+      return result;
+    }
+
+    function cell(row, value, css = '') {
+      const td = row.insertCell();
+      if (!css) td.textContent = value;
+      else {
+        const label = document.createElement('span');
+        label.className = `tag ${css}`;
+        label.textContent = value;
+        td.append(label);
+      }
+      return td;
+    }
+
+    function empty(table, columns, text) {
+      const td = cell(table.insertRow(), text);
+      td.className = 'empty';
+      td.colSpan = columns;
+    }
+
+    function dateLabel(value) {
+      const date = new Date(value);
+      const formatter = recording ? replayTimeFormat : timeFormat;
+      return value && Number.isFinite(date.getTime()) ? formatter.format(date) : '—';
+    }
+
+    function presentMode() {
+      el('send-section').hidden = !!recording;
+      el('nodes-title').textContent = recording ? 'Node trong phiên thử' : 'Node đang giám sát';
+      el('recorded-route').hidden = !recording?.mesh;
+      const mesh = recording?.mesh;
+      if (mesh) {
+        el('recorded-route').textContent =
+          `Gói ${mesh.seq} · Node ${mesh.src} → Node ${mesh.relay} (relay) → Gateway ${mesh.dst} · ${mesh.hops} chặng`;
+      }
+    }
+
+    function liveSamples(events) {
+      return events.filter(row => row.data?.valid === true && Number.isFinite(row.data.die_temp_c))
+        .slice(0, 6).reverse().map(row => ({
+          node_id: row.node_id, temp_c: row.data.die_temp_c,
+          seq: row.data.seq, hops: row.data.hops, time: row.timestamp
+        }));
+    }
+
+    function presentTemperature(readings) {
+      const chart = el('temperature-chart');
+      chart.replaceChildren();
+      const samples = readings.filter(sample => Number.isFinite(sample.temp_c));
+      if (!samples.length) {
+        chart.textContent = recording ? 'Phiên này chưa có mẫu nhiệt độ.' : 'Chờ số đo từ node.';
+        return;
+      }
+      const temps = samples.map(sample => sample.temp_c);
+      const min = Math.floor(Math.min(...temps));
+      const max = Math.max(min + 1, Math.ceil(Math.max(...temps)));
+      for (const sample of samples) {
+        const row = document.createElement('div');
+        row.className = 'sample';
+        row.setAttribute('role', 'listitem');
+        const label = document.createElement('div');
+        label.className = 'sample-label';
+        const node = document.createElement('strong');
+        node.textContent = `Node ${sample.node_id}`;
+        const meta = document.createElement('small');
+        const time = new Date(sample.time);
+        const formatter = recording ? replayClock : localClock;
+        const details = [];
+        if (sample.time && Number.isFinite(time.getTime())) details.push(formatter.format(time));
+        if (Number.isInteger(sample.seq)) details.push(`Gói ${sample.seq}`);
+        if (Number.isInteger(sample.hops)) details.push(`${sample.hops} chặng`);
+        meta.textContent = details.join(' · ');
+        label.append(node, meta);
+
+        const track = document.createElement('div');
+        track.className = 'sample-track';
+        track.setAttribute('aria-hidden', 'true');
+        const point = document.createElement('span');
+        point.className = sample.hops > 1 ? 'sample-point relay' : 'sample-point';
+        point.style.left = `${100 * (sample.temp_c - min) / (max - min)}%`;
+        track.append(point);
+        const value = document.createElement('strong');
+        value.className = 'sample-value';
+        value.textContent = `${numberFormat.format(sample.temp_c)} °C`;
+        row.append(label, track, value);
+        chart.append(row);
+      }
+      const axis = document.createElement('div');
+      axis.className = 'chart-axis';
+      axis.setAttribute('aria-hidden', 'true');
+      for (const endpoint of [min, max]) {
+        const tick = document.createElement('span');
+        tick.textContent = `${endpoint} °C`;
+        axis.append(tick);
+      }
+      chart.append(axis);
+    }
+
+    function presentNodes(nodes, serverAvailable = true) {
+      const table = el('nodes');
+      const suggestions = el('node-list');
+      table.replaceChildren();
+      suggestions.replaceChildren();
+      if (!nodes.length) empty(table, 7, 'Chưa nhận được dữ liệu từ node.');
+      for (const node of nodes) {
+        const row = table.insertRow();
+        const state = node.state ?? {};
+        const telemetry = node.telemetry ?? {};
+        const role = state.role ?? telemetry.role;
+        const recent = serverAvailable && node.status_fresh === true;
+        const active = recent && state.online === true;
+        const label = active ? 'Đang kết nối' : recent && state.joining ? 'Đang gia nhập' : recent ? 'Mất kết nối' : 'Chưa cập nhật';
+        cell(row, `${node.node_id}`);
+        cell(row, role === 1 ? 'Chuyển tiếp' : role === 0 ? 'Node đích' : '—');
+        if (recording) cell(row, telemetry.valid ? 'Đã ghi nhận' : 'Chưa có mẫu', 'unknown');
+        else cell(row, label, active ? 'online' : recent && !state.joining ? 'offline' : 'unknown');
+        cell(row, telemetry.valid && Number.isFinite(telemetry.die_temp_c) ? `${numberFormat.format(telemetry.die_temp_c)} °C` : '—');
+        cell(row, telemetry.hops ?? state.hops ?? '—');
+        cell(row, Number.isFinite(state.interval_ms) ? `${state.interval_ms / 1000} s` : '—');
+        cell(row, dateLabel(node.last_sample_at));
+        const option = document.createElement('option');
+        option.value = node.node_id;
+        suggestions.append(option);
+      }
+    }
+
+    function presentGateways(gateways) {
+      const visible = gateways.reduce((latest, row) =>
+        !latest || Date.parse(row.timestamp) > Date.parse(latest.timestamp) ? row : latest, null);
+      const connection = el('connection');
+      const alive = gateways.some(row => row.fresh === true);
+      if (recording) {
+        connection.className = 'replay';
+        connection.textContent = `Xem lại · ${recording.date}`;
+        el('gateway-detail').textContent = 'Dữ liệu từ phiên thử · Giờ Việt Nam';
+      } else {
+        connection.className = alive ? 'live' : '';
+        connection.textContent = alive ? 'Gateway đang gửi dữ liệu' : visible ? 'Chờ gateway cập nhật' : 'Chờ gateway kết nối';
+        el('gateway-detail').textContent = visible ? `${visible.gateway_id} · ${dateLabel(visible.timestamp)}` : '';
+      }
+      const list = el('links');
+      list.replaceChildren();
+      const shown = new Set();
+      for (const gateway of gateways) {
+        if (!recording && gateway.fresh !== true) continue;
+        const links = gateway.data.links;
+        if (!Array.isArray(links)) continue;
+        for (const entry of links) {
+          if (!entry) continue;
+          if (!Number.isInteger(entry.a) || !Number.isInteger(entry.b)) continue;
+          const route = [entry.a, entry.b].sort((a, b) => a - b).join(' ↔ ');
+          if (shown.has(route)) continue;
+          shown.add(route);
+          const item = document.createElement('li');
+          item.textContent = `Node ${route}`;
+          list.append(item);
+        }
+      }
+      if (!shown.size) {
+        const item = document.createElement('li');
+        item.textContent = alive || recording ? 'Chưa ghi nhận liên kết.' : 'Đang chờ thông tin từ gateway.';
+        list.append(item);
+      }
+    }
+
+    function presentCommands(commands) {
+      const names = {queued: 'Đang chờ', running: 'Đang gửi', succeeded: 'Đã hoàn thành', failed: 'Thất bại'};
+      const table = el('history');
+      table.replaceChildren();
+      if (!commands.length) empty(table, 5, 'Chưa có lệnh.');
+      for (const command of commands) {
+        const row = table.insertRow();
+        const outcome = command.result ?? {};
+        const ack = outcome.ack?.status;
+        const details = [];
+        if (ack !== undefined) details.push(`ACK ${ack}`);
+        if (outcome.data?.valid && Number.isFinite(outcome.data.die_temp_c)) {
+          details.push(`${numberFormat.format(outcome.data.die_temp_c)} °C`);
+        }
+        if (outcome.error) details.push(outcome.error);
+        cell(row, dateLabel(command.updated_at));
+        cell(row, command.node_id);
+        cell(row, command.value == null ? command.command : `${command.command} ${command.value}`);
+        cell(row, names[command.status] ?? command.status, command.status);
+        cell(row, details.join(' · ') || command.stage || '—');
+      }
+    }
+
+    async function refresh() {
+      if (refreshing) return;
+      refreshing = true;
+      try {
+        const [mode, nodes, topology, commands, telemetry] = await Promise.all([
+          api('mode'), api('nodes'), api('topology'), api('commands?limit=12'),
+          api('events?type=telemetry&limit=24')
+        ]);
+        recording = mode.mode === 'replay' ? mode : null;
+        presentMode();
+        presentTemperature(recording?.samples ?? liveSamples(telemetry.events));
+        lastNodes = nodes.nodes;
+        presentNodes(lastNodes);
+        presentGateways(topology.gateways);
+        presentCommands(commands.commands);
+        if (recording) clearInterval(refreshTimer);
+      } catch {
+        presentNodes(lastNodes, false);
+        presentGateways([]);
+        el('connection').className = 'down';
+        el('connection').textContent = 'Mất kết nối với server';
+      } finally {
+        refreshing = false;
+      }
+    }
+
+    const command = el('command');
+    command.addEventListener('change', () => {
+      const interval = command.value === 'INTERVAL';
+      el('value-label').hidden = !interval;
+      el('value').required = interval;
+    });
+    el('send').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (recording) return;
+      const button = el('submit');
+      const feedback = el('form-message');
+      button.disabled = true;
+      feedback.className = '';
+      try {
+        const payload = {node_id: el('node-id').valueAsNumber, command: command.value, request_id: crypto.randomUUID()};
+        if (command.value === 'INTERVAL') payload.value = el('value').valueAsNumber;
+        await api('commands', payload);
+        feedback.textContent = 'Đã đưa lệnh vào hàng chờ.';
+        await refresh();
+      } catch (error) {
+        feedback.className = 'error';
+        feedback.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+    refresh();
+    refreshTimer = setInterval(refresh, 3000);
+  </script>
+</body>
+</html>

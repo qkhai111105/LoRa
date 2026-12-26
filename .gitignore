@@ -4,6 +4,15 @@ __pycache__/
 .pio/
 build/
 .pytest_cache/
+/Node1_GateWays/data/
+/Node1_GateWays/logs/
+/Node1_GateWays/lmv2/logs/
+/Node1_GateWays/lmv2/host/provisioning.json
+/Node2/firmware/app/profiles/
+/Node2/firmware/app/provisioning.h
+/Node3/include/profiles/
+
+# Existing clones can retain local files from the previous layout.
 /LoRa_Platform_Task4_7/data/
 /LoRa_Platform_Task4_7/logs/
 /Task3_LoRa_Mesh_29-11-2026/host/provisioning.json

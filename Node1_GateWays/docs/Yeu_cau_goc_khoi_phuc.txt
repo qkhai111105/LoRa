@@ -1,0 +1,254 @@
+LoRa_Mesh_IoT_Platform_RnD.docx | trich xuat noi dung van ban ngay 05/11/2026
+
+R&D PROJECT
+DEVELOPMENT OF LORA / LORA MESH IOT PLATFORM
+Nghiên cứu và phát triển nền tảng LoRa sử dụng module WB25 và WB26
+1. Mục tiêu dự án
+Nghiên cứu, phát triển và chuẩn hóa nền tảng truyền thông LoRa có khả năng ứng dụng cho nhiều dự án IoT khác nhau.
+Sử dụng hai dòng module WB25 và WB26 của Lierda để phát triển, thử nghiệm và đánh giá các giải pháp truyền thông không dây tầm xa.
+Mục tiêu dài hạn là xây dựng một nền tảng LoRa Platform có khả năng tái sử dụng, bao gồm:
+LoRa End Node: Node cảm biến, node điều khiển và thiết bị IoT.
+LoRa Mesh Network: Mạng nhiều node có khả năng chuyển tiếp dữ liệu qua các node trung gian.
+LoRa Gateway: Thiết bị trung tâm thu thập, quản lý và chuyển tiếp dữ liệu.
+Network Management: Quản lý node, địa chỉ, trạng thái kết nối và topology mạng.
+IoT Integration: Kết nối gateway với server, MQTT và hệ thống quản lý thiết bị.
+Các ứng dụng mục tiêu
+Smart Agriculture: Giám sát độ ẩm đất, nhiệt độ, độ ẩm không khí, điều khiển tưới tiêu.
+Smart IoT: Mạng nhiều node cảm biến phân tán trên diện tích rộng.
+Industrial IoT: Giám sát và điều khiển thiết bị từ xa.
+Smart Metering: Thu thập dữ liệu từ các thiết bị đo đếm.
+LoRa Gateway: Thu thập dữ liệu từ nhiều node và chuyển lên Cloud.
+2. Task 1 — Nghiên cứu module WB25 và WB26
+Tiếp nhận tài liệu kỹ thuật và mẫu phần cứng từ vendor.
+Nghiên cứu các nội dung:
+Datasheet, Hardware Design Guide và AT Command Manual.
+Kiến trúc phần cứng và nguyên lý hoạt động.
+Giao diện UART và giao thức giao tiếp với MCU.
+Các chế độ truyền thông và cấu hình RF.
+Tần số hoạt động, bandwidth, spreading factor và coding rate nếu được cấu hình.
+Công suất phát, độ nhạy thu và khoảng cách truyền.
+Các chế độ tiết kiệm năng lượng.
+Khả năng broadcast, unicast, multicast và point-to-multipoint.
+Khả năng cấu hình địa chỉ node, network ID và channel.
+Giới hạn payload, tốc độ truyền và thời gian truyền dữ liệu.
+Khả năng hỗ trợ relay hoặc chuyển tiếp dữ liệu.
+Phải phân biệt rõ chức năng đã có sẵn trong firmware module và chức năng cần phát triển thêm trên MCU bên ngoài.
+3. Task 2 — Xây dựng LoRa End Node
+Phát triển firmware mẫu cho một node cảm biến sử dụng WB25 hoặc WB26.
+Các chức năng:
+Khởi tạo và cấu hình module.
+Quản lý địa chỉ node và network ID.
+Đọc dữ liệu từ cảm biến.
+Đóng gói dữ liệu thành packet.
+Gửi dữ liệu qua LoRa.
+Nhận dữ liệu và lệnh điều khiển.
+Kiểm tra CRC hoặc cơ chế kiểm tra lỗi do module/giao thức cung cấp.
+Xử lý timeout và truyền lại dữ liệu khi cần.
+Quản lý trạng thái hoạt động và lỗi.
+Hỗ trợ chế độ ngủ và đánh thức.
+Quản lý chu kỳ gửi dữ liệu theo cấu hình.
+Thiết kế firmware theo hướng độc lập với ứng dụng cảm biến cụ thể để có thể tái sử dụng cho nhiều sản phẩm.
+4. Task 3 — Nghiên cứu và phát triển LoRa Mesh
+Đây là hạng mục trọng tâm của dự án.
+Nghiên cứu khả năng xây dựng giao thức LoRa Mesh sử dụng WB26 làm nền tảng truyền thông.
+Không chỉ dừng ở Point-to-Point hoặc Point-to-Multipoint mà cần xây dựng cơ chế truyền dữ liệu qua nhiều node trung gian.
+4.1. Thiết kế kiến trúc Mesh
+Nghiên cứu các thành phần:
+End Node: Node cảm biến hoặc thiết bị đầu cuối.
+Relay Node: Node chuyển tiếp dữ liệu.
+Gateway Node: Node kết nối mạng LoRa với hệ thống trung tâm.
+Network Coordinator: Thành phần quản lý hoặc điều phối mạng nếu kiến trúc lựa chọn yêu cầu.
+Xây dựng sơ đồ topology mạng và phương thức truyền dữ liệu giữa các node.
+4.2. Phát triển Mesh Protocol
+Nghiên cứu và triển khai:
+Node ID và địa chỉ mạng.
+Source ID và Destination ID.
+Packet ID và sequence number.
+Hop count và TTL.
+Next-hop và routing table.
+Cơ chế broadcast và unicast.
+Cơ chế relay và forwarding.
+Duplicate packet detection.
+ACK và retry.
+Timeout và xử lý node mất kết nối.
+Phát hiện vòng lặp routing.
+Cơ chế cập nhật và phục hồi routing table.
+Đánh giá các phương án routing
+Static routing.
+Flooding có kiểm soát.
+Distance Vector.
+Dynamic route discovery.
+Đề xuất phương án phù hợp với mạng LoRa có băng thông thấp, thời gian truyền dài và yêu cầu tiết kiệm năng lượng.
+4.3. Quản lý Mesh Network
+Phát triển các chức năng:
+Node discovery.
+Node registration và joining.
+Heartbeat.
+Kiểm tra trạng thái node.
+Quản lý node online/offline.
+Quản lý topology.
+Phát hiện node trung gian bị lỗi.
+Tìm tuyến thay thế khi mất đường truyền.
+Quản lý node mới tham gia mạng.
+Phân quyền hoặc xác thực node.
+4.4. Bảo mật và độ tin cậy
+Xác thực thiết bị tham gia mạng.
+Kiểm tra tính toàn vẹn dữ liệu.
+Nghiên cứu mã hóa payload.
+Quản lý khóa và network key.
+Chống packet replay.
+Kiểm soát packet giả mạo.
+Giới hạn số lần relay và retransmission.
+Không tự thiết kế thuật toán mã hóa riêng. Ưu tiên các thuật toán chuẩn và thư viện bảo mật đã được kiểm chứng.
+5. Task 4 — Phát triển LoRa Gateway
+Nghiên cứu và xây dựng giải pháp Gateway thu thập dữ liệu từ các node LoRa.
+Các chức năng:
+Thu nhận dữ liệu từ các node.
+Phân loại và xác thực packet.
+Quản lý danh sách node.
+Theo dõi trạng thái kết nối.
+Quản lý topology Mesh nếu sử dụng Mesh.
+Lưu trữ dữ liệu tạm thời khi mất kết nối Internet.
+Chuyển tiếp dữ liệu lên server.
+Nhận lệnh điều khiển từ server và gửi xuống node.
+Cung cấp giao diện cấu hình và giám sát.
+Hỗ trợ cập nhật firmware cho node khi kiến trúc phần cứng và giao thức cho phép.
+Nghiên cứu hai phương án:
+Phương án A — LoRaWAN Gateway
+Sử dụng concentrator chuyên dụng như SX1302/SX1303.
+Thu nhận nhiều kênh LoRa đồng thời.
+Kết nối Network Server.
+Chuyển tiếp dữ liệu lên Cloud.
+Phương án B — LoRa Mesh Gateway
+Sử dụng WB26 hoặc MCU kết hợp module LoRa làm giao diện Mesh.
+Thu thập dữ liệu từ các node và relay.
+Quản lý mạng Mesh.
+Kết nối Ethernet/Wi-Fi/4G lên server.
+Cung cấp MQTT hoặc API cho hệ thống IoT.
+Đánh giá ưu nhược điểm, chi phí và giới hạn của từng phương án.
+6. Task 5 — Phát triển giao thức dữ liệu IoT dùng chung
+Thiết kế một bộ giao thức dữ liệu thống nhất để các node khác nhau có thể sử dụng chung nền tảng.
+Đề xuất các trường dữ liệu
+Protocol Version.
+Network ID.
+Source Node ID.
+Destination Node ID.
+Packet Type.
+Sequence Number.
+Hop Count.
+Payload Length.
+Payload.
+CRC hoặc Message Authentication Code.
+Xây dựng các loại packet
+Data Packet.
+ACK Packet.
+Command Packet.
+Configuration Packet.
+Heartbeat Packet.
+Join/Leave Packet.
+Routing Packet.
+OTA Control Packet nếu được triển khai.
+Định nghĩa quy tắc tương thích phiên bản và khả năng mở rộng packet.
+7. Task 6 — Kiểm thử và đánh giá hiệu năng
+Xây dựng môi trường thử nghiệm với nhiều node WB25/WB26.
+Các bài kiểm thử:
+RF Performance
+Đo RSSI và SNR.
+Đo khoảng cách truyền ngoài trời.
+Đánh giá khả năng truyền trong môi trường có vật cản.
+Kiểm tra ảnh hưởng của anten và vị trí lắp đặt.
+Network Performance
+Đo packet delivery ratio.
+Đo packet loss.
+Đo latency.
+Đo throughput.
+Kiểm tra ACK và retransmission.
+Kiểm tra khả năng hoạt động khi tăng số lượng node.
+Mesh Performance
+Kiểm tra truyền dữ liệu qua 2, 3 và nhiều hop.
+Kiểm tra mất node relay.
+Kiểm tra tự phục hồi routing.
+Kiểm tra duplicate packet và routing loop.
+Đánh giá độ ổn định khi nhiều node gửi đồng thời.
+Power Performance
+Đo dòng tiêu thụ ở TX, RX, Sleep.
+Đánh giá chu kỳ thức/ngủ.
+Ước lượng thời gian hoạt động bằng pin.
+Đánh giá ảnh hưởng của số lần truyền lại đến tuổi thọ pin.
+Stress Test
+Chạy nhiều node đồng thời.
+Kiểm tra hoạt động liên tục tối thiểu 24 giờ.
+Kiểm tra mất điện gateway.
+Kiểm tra gateway mất Internet và tự phục hồi.
+Kiểm tra node khởi động lại hoặc tham gia mạng trở lại.
+8. Task 7 — Xây dựng bộ Platform dùng chung
+Chuẩn hóa các thành phần để có thể tái sử dụng trong nhiều dự án.
+Các module phần mềm
+LoRa Driver Interface.
+LoRa Communication Manager.
+Node Manager.
+Mesh Network Manager.
+Routing Manager.
+Packet Protocol Library.
+Power Management.
+Gateway Communication Interface.
+MQTT/Cloud Interface.
+Diagnostic and Logging.
+Xây dựng cấu trúc firmware theo hướng module hóa, cho phép thay đổi loại cảm biến, ứng dụng và phần cứng mà không cần viết lại toàn bộ giao thức LoRa.
+9. Sản phẩm bàn giao
+Báo cáo nghiên cứu WB25/WB26.
+Tài liệu kiến trúc LoRa Platform.
+LoRa Node firmware.
+LoRa Mesh Protocol Specification.
+LoRa Mesh firmware prototype.
+LoRa Gateway firmware prototype.
+Bộ giao thức packet dùng chung.
+Source code và thư viện phần mềm.
+Bộ test case và báo cáo hiệu năng.
+Demo hệ thống nhiều node.
+Tài liệu tích hợp MQTT/Cloud.
+Báo cáo đánh giá khả năng ứng dụng cho nông nghiệp và IoT công nghiệp.
+10. Tiêu chí nghiệm thu
+Có thể cấu hình và giao tiếp thành công với WB25 và WB26.
+Có chương trình node gửi/nhận dữ liệu ổn định.
+Có bộ packet protocol dùng chung.
+Có ít nhất 5 node tham gia hệ thống thử nghiệm.
+Có demo truyền dữ liệu qua tối thiểu 3 hop bằng Mesh.
+Có cơ chế phát hiện packet trùng và giới hạn vòng lặp.
+Có cơ chế phát hiện mất node và phục hồi tuyến ở mức prototype.
+Gateway thu thập dữ liệu từ các node và chuyển được lên server.
+Có số liệu kiểm thử RF, latency, packet loss và công suất.
+Có source code, tài liệu kỹ thuật và hướng dẫn triển khai.
+11. Định hướng mở rộng
+Sau khi hoàn thành prototype:
+Mở rộng lên 20–50 node và đánh giá khả năng mở rộng.
+Xây dựng giao diện quản lý node và topology.
+Phát triển OTA cho node và gateway.
+Tích hợp dashboard giám sát.
+Xây dựng profile ứng dụng cho nông nghiệp.
+Xây dựng profile ứng dụng cho Industrial IoT.
+Nghiên cứu khả năng kết hợp LoRaWAN và LoRa Mesh trong cùng một hệ thống Gateway.
+
+OUTPUT_BOXES
+Đầu ra
+Báo cáo phân tích WB25 và WB26.
+Bảng so sánh hai module.
+Danh sách API/AT command.
+Đánh giá khả năng sử dụng từng module cho LoRaWAN và LoRa Mesh.
+Đầu ra
+Firmware mẫu cho LoRa End Node, tài liệu API và định dạng packet.
+Đầu ra
+Tài liệu thiết kế LoRa Mesh Protocol.
+Sơ đồ topology.
+Định nghĩa packet format.
+Source code Mesh firmware.
+Demo truyền dữ liệu qua nhiều node.
+Báo cáo giới hạn và hiệu năng Mesh.
+Đầu ra
+Sơ đồ khối Gateway, firmware prototype và chương trình demo truyền dữ liệu lên server.
+Đầu ra
+Tài liệu Protocol Specification và thư viện encode/decode packet.
+Đầu ra
+Báo cáo test, log dữ liệu và biểu đồ hiệu năng.
+Đầu ra
+Source code platform, tài liệu API, tài liệu tích hợp và hướng dẫn phát triển node mới.

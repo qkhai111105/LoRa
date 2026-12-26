@@ -1,0 +1,106 @@
+Ghi chú cho repo GitHub
+Xem Huong_dan_build_va_nap.md và demo/README.md ở thư mục gốc.
+Các tên tệp HEX và JSON bên dưới là tên trong bộ bàn giao phòng thử.
+Bản GitHub tạo firmware từ mã nguồn và dùng cấu hình cục bộ mới.
+
+LORA PLATFORM — TASK 4–7
+
+CHẠY BỘ THỬ
+
+Chương trình dùng Python, pyserial và cryptography. Khi chuyển sang máy khác,
+giữ nguyên thư mục lmv2 bên trong Node1_GateWays.
+Nếu máy thiếu cryptography, chạy python -m pip install -r requirements.txt.
+
+1. Cấp nguồn các node, gắn anten và đóng cổng COM10 trong Hercules nếu đang mở.
+2. Mở Chay_Platform.cmd. Trang giám sát mở tại http://127.0.0.1:8765/.
+3. Đợi Node 2 và Node 3 xuất hiện. Chọn node, chọn SAMPLE, STATUS hoặc INTERVAL.
+4. Xem ACK, số gói và bản đo trong lịch sử lệnh. Nhiệt độ là nhiệt độ bên trong STM32.
+5. Nhấn Ctrl+C tại cửa sổ chạy để dừng gateway và giải phóng COM10.
+
+Lệnh tương đương là python launch.py. Tham số --port đổi cổng WB26.
+Gateway tự cấu hình 922 MHz, SF7 và 2 dBm khi chạy. Server mặc định lắng nghe
+trên máy này. Dữ liệu SQLite nằm trong data/. Gateway khôi phục cấu hình
+radio trước đó khi dừng đúng cách.
+
+Sau khi gateway khởi động lại, đợi node đăng ký lại và gửi bản đo đầu tiên.
+Nếu node vẫn vắng sau hai chu kỳ gửi, có thể gửi JOIN rồi SAMPLE ở cổng log
+STM32 của node đó, 115200 baud, mỗi lệnh kết thúc bằng CRLF.
+
+CẤU HÌNH PHẦN CỨNG
+
+  Gateway 1   PC + WB26, UART 9600, COM10.
+  Node 2      NUCLEO-C562RE + WB26, UART với radio, log USB COM12.
+  Node 3      NUCLEO-L476RG + Ra-01SH, SPI với radio, log USB COM19.
+
+Mã nguồn hai firmware nằm trong Node2 và Node3. Build.ps1 trong từng thư mục
+tạo tệp nạp riêng cho đúng board. Node 2 dùng vai trò relay.
+Mạng tự sử dụng tuyến trực tiếp hoặc tuyến thông qua relay khi phù hợp.
+
+TASK 4 — GATEWAY VÀ SERVER
+
+Luồng đo
+  Node → LoRa → WB26 → Gateway PC → SQLite hàng đợi → HTTP → Server → Giám sát
+
+Luồng điều khiển
+  Giám sát → Server → Gateway PC → LoRa → Node → ACK → Gateway PC → Server
+
+WB26 cung cấp đường truyền LoRa Mesh cho gateway. Chương trình PC xác thực
+gói LMv2, cập nhật node, tuyến và trạng thái, rồi gửi sự kiện lên server.
+Khi server gián đoạn, gateway vẫn nhận RF, lưu bản đo theo ID vào SQLite
+và gửi lại khi server trở lại. Server dùng ID sự kiện để chống ghi trùng.
+Lệnh đã phát mà gateway dừng trước khi lưu kết quả được ghi delivery_unknown.
+
+Phương án được triển khai là LoRa Mesh Gateway WB26 + PC và server HTTP/REST.
+Phương án LoRaWAN đa kênh cần concentrator SX1302/SX1303 và Network Server.
+Trong bài thử, phương án Mesh dùng các radio hiện có, hỗ trợ chuyển tiếp và
+phụ thuộc giao thức chung LMv2. Phương án LoRaWAN phù hợp khi cần thiết bị
+LoRaWAN chuẩn và nhiều kênh thu. OTA được giữ là mục mở rộng theo điều kiện
+phần cứng. Endpoint cloud thực tế có thể thay trong tham số --server của bridge.
+
+API CỤC BỘ
+
+  GET  /health                         Kiểm tra server.
+  GET  /api/v1/nodes                   Danh sách và bản đo gần nhất của node.
+  GET  /api/v1/topology                Trạng thái và tuyến Mesh gần nhất của gateway.
+  GET  /api/v1/events?limit=50         Sự kiện được lưu tại server.
+  POST /api/v1/commands                Tạo lệnh hướng tới một node.
+  GET  /api/v1/commands/{id}           Kiểm tra hàng đợi, ACK và kết quả.
+
+Ví dụ JSON lệnh đo Node 3
+  {"node_id":3,"command":"SAMPLE"}
+
+Ví dụ JSON đổi chu kỳ Node 2 thành 65 giây
+  {"node_id":2,"command":"INTERVAL","value":65000}
+
+STATUS, SAMPLE và INTERVAL dùng cùng API cho hai module. Mã số lệnh trên
+đường LoRa lần lượt là 5, 3 và 2. Khi gửi INTERVAL, value tính bằng mili giây.
+Gateway chuyển định dạng API sang gói `CONTROL` bằng codec LMv2 hiện có.
+Đặc tả wire format, kiểm tra gói và quy tắc phiên bản nằm trong docs/Protocol.md.
+
+TASK 7 — TÁCH THÀNH PHẦN ĐỂ TÁI SỬ DỤNG
+
+  Driver và quản lý truyền thông  radio_adapter.py và gateway WB26 kế bên.
+  Quản lý node và xác thực        Gateway/CommandGateway từ bộ nguồn Task 3.
+  Quản lý Mesh và định tuyến      Engine trong bộ nguồn Task 3.
+  Codec và lệnh chung             common.py, dùng codec firmware-compatible LMv2.
+  Quản lý nguồn                   Firmware Node giữ chu kỳ đo và trạng thái ngủ.
+  Giao tiếp gateway/server        bridge.py và cloud_sync.py, hàng đợi SQLite.
+  API và giám sát                 server.py, dashboard.html và SQLite server.
+  Chẩn đoán                       Log JSONL từ bridge và kết quả trong Task6/.
+
+Khi thêm node, cấp ID riêng và cấu hình cùng Network ID và khóa phòng thử.
+Chọn cấu hình RF đã kiểm chứng. Với radio khác, triển khai adapter phát/nhận
+cùng payload LMv2. Với cảm biến khác, thay lớp đọc cảm biến trên MCU và giữ
+quy ước payload hoặc khai báo phiên bản phù hợp. Đăng ký node, thử STATUS,
+SAMPLE rồi xác nhận dữ liệu tại dashboard bằng ID riêng của node đó.
+
+Task6/ chứa báo cáo, bảng CSV, biểu đồ và log đo trên phần cứng. Công cụ đo
+nằm trong bench/measure_rf.py. Khi chạy công cụ này, dừng chương trình bridge
+để nhả COM10. --observe-seconds 86400 --samples-per-node 0 chọn phép thu
+liên tục 24 giờ. Dùng --output để chỉ một thư mục kết quả mới. Trên Windows,
+thêm --keep-awake để tránh ngủ tự động trong phiên đo. Dùng --stop-file với
+đường dẫn tới một tệp chưa tồn tại. Tạo tệp đó khi cần kết thúc sớm và lưu
+kết quả đang có. Xem progress.json khi đo và summary.json khi phiên kết thúc.
+
+Ket_qua_Gateway_Server.json ghi các lệnh đã kiểm tra qua RF và bằng chứng
+lưu đệm, đồng bộ lại khi server cục bộ khởi động lại.
