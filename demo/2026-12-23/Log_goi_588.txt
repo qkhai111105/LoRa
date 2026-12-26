@@ -1,0 +1,21 @@
+Đối chiếu gói DATA 588 qua hai chặng RF
+Phiên kiểm thử ngày 23/12/2026 theo giờ Việt Nam
+
+Log UART của Node 3 từ Ket_qua_Mesh_2_chang.json
+MESH_TX src=3 dst=1 next=2 hop=0 ttl=6 attempt=0 seq=588 kind=5
+
+Trường tiêu đề LMv2 đọc từ khung RF gốc dưới đây
+src=3 tx=2 dst=1 seq=588 relays=1
+
+Bản ghi rf_rx gốc
+{"time": "2026-12-23T12:39:31.379+07:00", "monotonic": 6865.1711317, "event": "rf_rx", "raw": "4c4d0226010100024f78b34e731661910000e300030001a59c425f6373700500024c05010501000100236a9912d7dc4e237f302d42a62061eb5467eea38021e4ed506f3bb2d438be5beeb7a06bb99a5ab6dadfac5b1572", "bytes": 87}
+
+Bản ghi telemetry đã được gateway ghi nhận
+{"time": "2026-12-23T12:39:31.380+07:00", "monotonic": 6865.1714852, "event": "telemetry", "node": 3, "seq": 588, "boot": "A59C425F63737005", "uptime_ms": 5971319, "die_temp_c": 30.86, "vdda_mv": 3320, "pulse_us": 0, "raw_temp": 945, "raw_vref": 1499, "valid": true, "role": 0, "sensor_error": 0, "hops": 2}
+
+Kết quả lệnh SAMPLE tại gateway
+{"time": "2026-12-23T12:39:34.625+07:00", "monotonic": 6868.4167862, "event": "cli_result", "command": "SAMPLE", "node": 3, "success": true, "mode": "HARDWARE_RF_WB26", "rf_tested": true, "control_seq": 14, "ack": {"node": 3, "seq": 14, "reply_seq": 584, "status": 0, "pulse_us": 0, "attempts": 2, "roundtrip_ms": 25318.5, "op": 3, "arg": 0}, "data": {"node": 3, "seq": 588, "boot": "A59C425F63737005", "uptime_ms": 5971319, "die_temp_c": 30.86, "vdda_mv": 3320, "pulse_us": 0, "raw_temp": 945, "raw_vref": 1499, "valid": true, "role": 0, "sensor_error": 0, "hops": 2}, "data_correlation": "same node and boot; DATA sequence follows the authenticated command ACK", "gateway_tx_queue_drained": true, "stage": "complete", "elapsed_s": 68.079}
+
+COM12 của Node 2 chưa xuất hiện trong lượt chạy. Bằng chứng chặng cuối lấy từ khung RF của gateway.
+Nguồn phát chặng cuối là Node 2. Nguồn dữ liệu ban đầu là Node 3.
+Tuyến chỉ định đã được xóa sau phiên thử.

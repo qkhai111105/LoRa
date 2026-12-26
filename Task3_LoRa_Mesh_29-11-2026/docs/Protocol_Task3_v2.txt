@@ -1,0 +1,134 @@
+TASK 3 PRIVATE LORA MESH PROTOCOL V2
+All multibyte integers are big endian. User data sent as AT LORASEND HEX.
+Module firmware remains vendor AT. Addressing below is the MCU application layer.
+Wire v2 is intentionally incompatible with Task 2 wire v1.
+
+FRAME LAYOUT
+Offset Length Meaning
+0      2      Magic LM
+2      1      Version 2
+3      2      Application network ID 0x2601 (9729)
+5      1      Cipher suite 1: AES-128-CCM, tag 8 bytes
+6      2      Immediate transmitter TX ID
+8      8      TX boot nonce, from STM32 hardware RNG / PC secrets
+16     3      TX counter (never wraps; fail closed at 0xFFFFFF)
+19     2      Original source ID SRC
+21     2      Final destination ID DST; FFFF means broadcast
+23     8      Original source boot nonce
+31     3      Original sequence / packet ID within source boot
+34     1      Packet type
+35     1      Application flags (0 or 1)
+36     1      TTL, initial <=6
+37     1      Hop count, source 0; displayed received hops=field+1
+38     2      NEXT immediate destination or FFFF
+40     1      Retry attempt 0,1,2
+41     1      Ciphertext payload length 0..190
+42     N      Hop-encrypted payload
+42+N   8      Hop AES-CCM authentication tag
+50+N   2      CRC-16/CCITT-FALSE, poly1021 initFFFF no reflection/xorout
+Total: 52+N <=242 bytes. Test vector CRC("123456789") =29B1.
+
+END TO END PROTECTION
+JOIN, CHALLENGE, CONFIRM, ACCEPT, DATA, ACK, CONTROL and HEARTBEAT payloads are
+additionally protected with a per-node AES-128-CCM key shared only with gateway.
+E2E nonce: SRC(2)+source boot(8)+source sequence(3).
+E2E AAD: LA,version2,networkID(2),SRC(2),DST(2),type(1),flags(1).
+Retry keeps E2E ciphertext and packet identity unchanged. It never encrypts a
+different plaintext with a reused application nonce. Each hop gets a fresh TX counter.
+Link nonce: TX ID(2)+TX boot(8)+TX counter(3). Full header is authenticated as AAD.
+Max application plaintext: 182 bytes. Current temperature plaintext: 27 bytes.
+Current temperature complete radio payload: 87 bytes.
+
+PACKET TYPES
+1 JOIN, 2 CHALLENGE, 3 CONFIRM, 4 ACCEPT, 5 DATA, 6 ACK,
+7 CONTROL, 8 HEARTBEAT, 9 LEAVE (reserved, not used), 10 HELLO.
+HELLO is group-authenticated only, direct broadcast TTL1, role+uptime.
+A HELLO observation is discovery, not proof of per-node registration.
+No arbitrary broadcast actuator control is provided. Group operations fan out
+separate authenticated unicast commands for each registered recipient.
+
+JOIN
+JOIN plaintext: source boot(8), transaction nonce(8), role(1), capability version2(1).
+CHALLENGE: source boot(8), transaction nonce(8), challenge(8), gateway epoch(8).
+CONFIRM: epoch(8), transaction nonce(8), challenge(8).
+ACCEPT: epoch(8), transaction nonce(8), challenge(8), interval_ms(4).
+Node maintains its transaction nonce across retries; changes it for a new transaction.
+Transaction lifetime <=120s, per-step retry 20s+random jitter, three sends per step.
+The gateway uses a fresh epoch on restart. Boot IDs, nonce and challenge must match.
+Gateway marks a confirmed node active only after fresh DATA or HEARTBEAT arrives.
+
+DATA
+epoch8, MCU uptime4, signed die temperature centi-C4, VDDA mV2,
+reserved actuator setpoint2(always0), rawADCtemp2, rawADCvref2,
+valid1,role1,sensorError1. Total27 bytes. Internal MCU temperature, not ambient.
+
+ACK
+epoch8, acknowledged source boot8, original sequence3, status1, reserved2(always0).
+ACK timeout20s at MCU (retry adds up to1s jitter), PC controls20s plus up to5s jitter,
+maximum three sends. After failure node clears route and rejoins.
+ACK is end to end. Link-by-link ACK is not claimed. Retry RTT includes retransmission.
+
+CONTROL
+epoch8, target node boot8, opcode1, argument4.
+2 interval_ms (5000..3600000),3 sample,4 sleep_ms(1000..60000,END only),5 status,
+6 role (0 END,1 RELAY). Opcode1 actuator is rejected with status2.
+Status0 applied; status2 invalid/range/role; status3 unsupported; status4 stale/replay.
+Executed-command cache16 and sequence window64 avoid duplicate actuation.
+
+HEARTBEAT
+epoch8,uptime4,role1,neighborCount1,then neighborCount*(neighborID2,ageSeconds2).
+Neighbors from link-authenticated traffic within45s. A gateway topology edge from
+this list is an authenticated node report, not a measured RF range/link budget.
+
+ROUTING AND FAILURE
+First attempt: optional static route, otherwise reverse-path learned route, otherwise flooding.
+Each origin (SRC,boot,seq) is cached with highest seen attempt. A relay forwards
+at most once per attempt within its64-entry cache, while a local destination
+receives duplicates so it can re-ACK without re-executing the application.
+Retry attempt>0 floods even if a stale static route exists. The first arrival of
+the new attempt updates dynamic reverse routes, including equal-cost alternatives.
+TTL bounds loops after cache eviction. Dynamic route and neighbor timeout45s.
+No Distance Vector or AODV compliance is claimed. The dynamic discovery mechanism
+is bounded flood-on-demand plus reverse learning, not a separate RREQ/RREP protocol.
+Hello20s, heartbeat30s when data is infrequent, offline90s; sleep has announced grace.
+Node TX queue11 usable slots; PC queue64; radio RX queue7; IDs1..15 in engine,
+allowlist for this project1..6. These are prototype limits, not65535-node support.
+Random scheduling and spacing do not guarantee collision-free radio access.
+The PC prioritizes ACK and defers it1.5..2.5s to reduce collisions with a node's
+concurrent queued reply. New transmissions wait a randomized initial gap.
+
+CORE API
+mesh_init: initialize identity, role, boot nonce, key, allowlist and callbacks.
+mesh_send/app_send: create an origin packet; app_send adds per-node AEAD.
+mesh_resend: advance attempt, reuse E2E identity/ciphertext, use fresh link nonce.
+mesh_receive: validate wire, replay, membership, routing, duplicate, delivery/forwarding.
+mesh_tick: expire neighbors and dynamic routes using monotonic time.
+mesh_static_route/mesh_invalidate: install/remove routes.
+mesh_hello: create a direct TTL1 neighbor advertisement.
+board_sensor/board_random/radio_send/radio_get: board and modem adapters.
+Gateway.control: queue authenticated per-node command with ACK/retry.
+Gateway.snapshot: node state, route table, topology evidence and counters, excluding keys.
+MeshService.command: validate/queue user commands; MeshService.snapshot: thread-safe view.
+
+MODEM AT API USED
+AT+VER?, AT+DEVEUI?, AT+MODE?, AT+LORA?
+AT+MODE=LORA
+AT+LORA=RX,868000000,7,2
+AT+LORASEND=FFFFFFFFFFFFFFFF,RX,HEX,<frame_hex>
+AT+LORA=SLEEP,868000000,7,2 and RX to wake, for end-node sleep experiment.
+This list applies to tested WB26 firmware. No WB25 AT compatibility is assumed.
+
+SECURITY BOUNDARY
+CRC detects corruption, not a sender identity. AES-CCM uses reviewed libraries.
+Group key holders can forward frames but cannot forge another node application key.
+They can still disrupt routing/availability. Recent four retired TX boots are rejected
+in RAM; this is a bounded replay defense, not indefinite persistent boot history.
+The fresh E2E registration epoch protects application sessions after restart.
+Keys are local lab configuration, no secure element/secure provisioning/remote rekey.
+Provisioning and volatile runtime settings require product hardening before deployment.
+
+VALIDATION LAYERS
+Python integration tests use the production Gateway and Engine with a test endpoint.
+Embedded SELFTEST runs the actual C engine with virtual links and six instances.
+Only hardware JSON entries labelled HARDWARE are physical radio experiments.
+Current physical setup two radios verifies one RF hop; it cannot prove3RF hops.

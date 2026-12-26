@@ -1,0 +1,8 @@
+{"t": 1795423659.1397622, "time": "2026-11-23T15:47:39.139+07:00", "event": "telemetry", "node": 2, "seq": 460, "boot": "7BE2A352EB406DE8", "uptime_ms": 4968284, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795423660.1646225, "time": "2026-11-23T15:47:40.164+07:00", "event": "mcu", "line": "DATA_ACK seq=460 status=0 attempts=1"}
+{"t": 1795423664.1381135, "time": "2026-11-23T15:47:44.138+07:00", "event": "telemetry", "node": 2, "seq": 461, "boot": "7BE2A352EB406DE8", "uptime_ms": 4973284, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795423665.1649613, "time": "2026-11-23T15:47:45.164+07:00", "event": "mcu", "line": "DATA_ACK seq=461 status=0 attempts=1"}
+{"t": 1795423669.134909, "time": "2026-11-23T15:47:49.134+07:00", "event": "telemetry", "node": 2, "seq": 462, "boot": "7BE2A352EB406DE8", "uptime_ms": 4978284, "die_temp_c": 28.01, "vdda_mv": 3371, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1485, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795423670.1631737, "time": "2026-11-23T15:47:50.163+07:00", "event": "mcu", "line": "DATA_ACK seq=462 status=0 attempts=1"}
+{"t": 1795423674.1398535, "time": "2026-11-23T15:47:54.139+07:00", "event": "telemetry", "node": 2, "seq": 463, "boot": "7BE2A352EB406DE8", "uptime_ms": 4983284, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795423675.1656342, "time": "2026-11-23T15:47:55.165+07:00", "event": "mcu", "line": "DATA_ACK seq=463 status=0 attempts=1"}

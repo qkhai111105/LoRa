@@ -1,0 +1,6 @@
+{
+  "name": "Task3MbedTLS",
+  "version": "3.6.8",
+  "description": "Unmodified minimal AES-CCM source subset from Task3 Mbed TLS",
+  "build": { "includeDir": "include", "srcDir": "src" }
+}

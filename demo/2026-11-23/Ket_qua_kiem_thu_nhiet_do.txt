@@ -1,0 +1,19 @@
+KẾT QUẢ KIỂM THỬ PHẦN CỨNG NGÀY 23/11/2026
+
+Đã nạp WB26_Temperature_Only.elf vào STM32C562RE và công cụ nạp đã xác minh thành công.
+Mô hình thật: STM32 -> WB26 node -> LoRa -> WB26 gateway -> PC.
+Không chạy mô phỏng node trong đợt kiểm tra này.
+
+Số đo hợp lệ: 27
+ACK node đã nhận: 27
+Nhiệt độ chip: 27.74 đến 28.01 °C
+Trung vị chu kỳ lấy mẫu theo uptime MCU: 5000.0 ms
+Số hop RF: 1
+ADC sẵn sàng; servo_enabled=0; timer_running=0; pwm_channel=0; PA8 analog.
+
+Đây là nhiệt độ bên trong chip STM32, chưa đo nhiệt độ môi trường bằng cảm biến ngoài.
+Kết quả chỉ áp dụng cho các gói đã ghi trong đợt đo này, không phải phép đo dài hạn.
+
+CSV: Du_lieu_nhiet_do_kiem_thu.csv
+Bằng chứng nạp: lưu cùng hồ sơ kiểm thử gốc.
+Log chi tiết: temperature_20261123_142552.jsonl

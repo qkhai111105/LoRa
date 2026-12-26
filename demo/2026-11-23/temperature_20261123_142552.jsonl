@@ -1,0 +1,283 @@
+{"t": 1795418752.4627812, "time": "2026-11-23T14:25:52.462+07:00", "event": "gateway_start", "net": 9729, "epoch": "37320C09DC70D7BF", "mode": "PRIVATE_LORA_MESH", "allowed": [1, 2, 3, 4, 5]}
+{"t": 1795418752.4882503, "time": "2026-11-23T14:25:52.488+07:00", "event": "radio_line", "line": "AT+VER?"}
+{"t": 1795418752.5487313, "time": "2026-11-23T14:25:52.548+07:00", "event": "radio_line", "line": "+VER:LoRaWAN1.0.4_EU868.71-02.00.00_Dec 24 2025 13:33:05"}
+{"t": 1795418752.5529754, "time": "2026-11-23T14:25:52.552+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418752.5823784, "time": "2026-11-23T14:25:52.582+07:00", "event": "radio_line", "line": "AT+DEVEUI?"}
+{"t": 1795418752.6189394, "time": "2026-11-23T14:25:52.618+07:00", "event": "radio_line", "line": "+DEVEUI: [DevEUI-1]"}
+{"t": 1795418752.6231186, "time": "2026-11-23T14:25:52.623+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418752.6489372, "time": "2026-11-23T14:25:52.648+07:00", "event": "radio_line", "line": "AT+MODE?"}
+{"t": 1795418752.6619236, "time": "2026-11-23T14:25:52.661+07:00", "event": "radio_line", "line": "+MODE: LORA"}
+{"t": 1795418752.665893, "time": "2026-11-23T14:25:52.665+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418752.6913059, "time": "2026-11-23T14:25:52.691+07:00", "event": "radio_line", "line": "AT+LORA?"}
+{"t": 1795418752.7220778, "time": "2026-11-23T14:25:52.722+07:00", "event": "radio_line", "line": "+LORA: RX, 868000000, 7, 2"}
+{"t": 1795418752.7266824, "time": "2026-11-23T14:25:52.726+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418752.7597222, "time": "2026-11-23T14:25:52.759+07:00", "event": "radio_line", "line": "AT+MODE=LORA"}
+{"t": 1795418752.7772956, "time": "2026-11-23T14:25:52.777+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418752.8371334, "time": "2026-11-23T14:25:52.837+07:00", "event": "radio_line", "line": "AT+LORA=RX,868000000,7,2"}
+{"t": 1795418752.8552744, "time": "2026-11-23T14:25:52.855+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418752.8577914, "time": "2026-11-23T14:25:52.857+07:00", "event": "radio_configured", "eui": "[DevEUI-1]", "freq": 868000000, "sf": 7, "power_dbm": 2, "before": ["AT+LORA?", "+LORA: RX, 868000000, 7, 2", "OK"]}
+{"t": 1795418752.858791, "time": "2026-11-23T14:25:52.858+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418752.8607907, "time": "2026-11-23T14:25:52.860+07:00", "event": "debug_command", "command": "JOIN"}
+{"t": 1795418752.885271, "time": "2026-11-23T14:25:52.885+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=0 sleeping=0 interval=15000 acked=0 failed=0 controls=0 rejected=0 rx=0 tx=6 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418752.8927867, "time": "2026-11-23T14:25:52.892+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418752.9001114, "time": "2026-11-23T14:25:52.900+07:00", "event": "mcu", "line": "JOIN_REQUEST id=2"}
+{"t": 1795418753.628945, "time": "2026-11-23T14:25:53.628+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418753.876925, "time": "2026-11-23T14:25:53.876+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000007000200017be2a352eb406de800000701000600ffff1a599dda11e8afc9db141735dfdd3d08657b9d352470842441cc6f41dfc82791f4d90f3c4b", "bytes": 77}
+{"t": 1795418753.8908613, "time": "2026-11-23T14:25:53.890+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 1, "seq": 7, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418753.8928785, "time": "2026-11-23T14:25:53.892+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000010001000237320c09dc70d7bf00000102000600000228edef36865202e296b9346c23d351afa575ff5bc133ec58667c773566141ecc1fd90ea8c67b7d04964d29c74b62a00440c69d", "bytes": 91}
+{"t": 1795418754.705363, "time": "2026-11-23T14:25:54.705+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418754.854385, "time": "2026-11-23T14:25:54.854+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418754.883893, "time": "2026-11-23T14:25:54.883+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=0 sleeping=0 interval=15000 acked=0 failed=0 controls=0 rejected=0 rx=0 tx=7 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418754.8912005, "time": "2026-11-23T14:25:54.891+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418755.006817, "time": "2026-11-23T14:25:55.006+07:00", "event": "mcu", "line": "JOIN_CHALLENGE src=1"}
+{"t": 1795418755.7719557, "time": "2026-11-23T14:25:55.771+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418756.0401971, "time": "2026-11-23T14:25:56.040+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000008000200017be2a352eb406de800000803000600000120df95214cf45549b925cc104f2e5bf7d498722d1b43e7fd5eb0c28585199e9a13a42d9efdb45f87dd08b3", "bytes": 83}
+{"t": 1795418756.0417173, "time": "2026-11-23T14:25:56.041+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 3, "seq": 8, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418756.0437126, "time": "2026-11-23T14:25:56.043+07:00", "event": "joined", "node": 2, "boot": "7BE2A352EB406DE8", "role": 0, "hops": 1}
+{"t": 1795418756.0447128, "time": "2026-11-23T14:25:56.044+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000020001000237320c09dc70d7bf00000204000600000224fbf89bd4d2eb2bf7ba4af0f3bb6621cdc154048b1da1cbd45f3d4ee9a902249a8526f39c7c1a093362228c5fd78a", "bytes": 87}
+{"t": 1795418756.8371594, "time": "2026-11-23T14:25:56.837+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418757.1245546, "time": "2026-11-23T14:25:57.124+07:00", "event": "mcu", "line": "JOINED id=2 net=9729 epoch=37320C09DC70D7BF interval_ms=5000"}
+{"t": 1795418758.9264233, "time": "2026-11-23T14:25:58.926+07:00", "event": "mcu", "line": "SENSOR seq=9 valid=1 die_temp_centi=2801 vdda_mv=3371 raw_temp=781 raw_vref=1485 pulse_us=0 rc=0"}
+{"t": 1795418759.7098396, "time": "2026-11-23T14:25:59.709+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418759.9853017, "time": "2026-11-23T14:25:59.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000009000200017be2a352eb406de8000009050106000001236228cb99d4c9abe4478a926c882fae738a819a4d9107e759d964e4668066bca4aaef8e66e754dff2138ec2e636", "bytes": 86}
+{"t": 1795418759.9866343, "time": "2026-11-23T14:25:59.986+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 9, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418759.9888144, "time": "2026-11-23T14:25:59.988+07:00", "event": "telemetry", "node": 2, "seq": 9, "boot": "7BE2A352EB406DE8", "uptime_ms": 69136, "die_temp_c": 28.01, "vdda_mv": 3371, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1485, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418759.9902234, "time": "2026-11-23T14:25:59.990+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000030001000237320c09dc70d7bf0000030600060000021e6d0168127f8501f48b6fe3c83928fcdfbeb5fe4e20249fd554dd87951faa050ca9a0a7356f7c7c09", "bytes": 81}
+{"t": 1795418760.7446265, "time": "2026-11-23T14:26:00.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418761.0118895, "time": "2026-11-23T14:26:01.011+07:00", "event": "mcu", "line": "DATA_ACK seq=9 status=0 attempts=1"}
+{"t": 1795418763.9269753, "time": "2026-11-23T14:26:03.926+07:00", "event": "mcu", "line": "SENSOR seq=10 valid=1 die_temp_centi=2801 vdda_mv=3371 raw_temp=781 raw_vref=1485 pulse_us=0 rc=0"}
+{"t": 1795418764.7051873, "time": "2026-11-23T14:26:04.705+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418764.9843752, "time": "2026-11-23T14:26:04.984+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800000a000200017be2a352eb406de800000a05010600000123fa0d42411ccbfa619cb7773e2f91db7990fd71cf92b274bbffe9a98d88c6a3ac5e09902db0af16c40417e2e876", "bytes": 86}
+{"t": 1795418764.9863327, "time": "2026-11-23T14:26:04.986+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 10, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418764.9883447, "time": "2026-11-23T14:26:04.988+07:00", "event": "telemetry", "node": 2, "seq": 10, "boot": "7BE2A352EB406DE8", "uptime_ms": 74136, "die_temp_c": 28.01, "vdda_mv": 3371, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1485, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418764.9893494, "time": "2026-11-23T14:26:04.989+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000040001000237320c09dc70d7bf0000040600060000021eddc2bab582b5fd50ee0c2d499de2ce40511212aa5235e2f964a20e6bc554c552b6ecbde0b17de981", "bytes": 81}
+{"t": 1795418765.744651, "time": "2026-11-23T14:26:05.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418766.012839, "time": "2026-11-23T14:26:06.012+07:00", "event": "mcu", "line": "DATA_ACK seq=10 status=0 attempts=1"}
+{"t": 1795418768.9306495, "time": "2026-11-23T14:26:08.930+07:00", "event": "mcu", "line": "SENSOR seq=11 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418769.7051392, "time": "2026-11-23T14:26:09.705+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418769.8560052, "time": "2026-11-23T14:26:09.856+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418769.885443, "time": "2026-11-23T14:26:09.885+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=2 failed=0 controls=0 rejected=0 rx=4 tx=11 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418769.893464, "time": "2026-11-23T14:26:09.893+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418769.9873106, "time": "2026-11-23T14:26:09.987+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800000b000200017be2a352eb406de800000b050106000001238dc2090eb58d171cba8f3bbd98f66d9396b3818ea241d5219f17b5d0076072a38a7909e79e33bf5fa910c1b9c4", "bytes": 86}
+{"t": 1795418769.9883218, "time": "2026-11-23T14:26:09.988+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 11, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418769.9897718, "time": "2026-11-23T14:26:09.989+07:00", "event": "telemetry", "node": 2, "seq": 11, "boot": "7BE2A352EB406DE8", "uptime_ms": 79136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418769.991791, "time": "2026-11-23T14:26:09.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000050001000237320c09dc70d7bf0000050600060000021e08fb32b9a8d814cb146f5b11f3de1d2683170a44a0732460987ed4594cf71958693d05aeafbef6aa", "bytes": 81}
+{"t": 1795418770.7466154, "time": "2026-11-23T14:26:10.746+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418771.0133803, "time": "2026-11-23T14:26:11.013+07:00", "event": "mcu", "line": "DATA_ACK seq=11 status=0 attempts=1"}
+{"t": 1795418773.9269276, "time": "2026-11-23T14:26:13.926+07:00", "event": "mcu", "line": "SENSOR seq=12 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418774.70472, "time": "2026-11-23T14:26:14.704+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418774.985465, "time": "2026-11-23T14:26:14.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800000c000200017be2a352eb406de800000c05010600000123bd149f1deb9d6a369094a20224102fe0e64dc85e424a9c0e43d105b612ccc19f2171fcfb2c08b966c89c7bf6bc", "bytes": 86}
+{"t": 1795418774.987479, "time": "2026-11-23T14:26:14.987+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 12, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418774.9886699, "time": "2026-11-23T14:26:14.988+07:00", "event": "telemetry", "node": 2, "seq": 12, "boot": "7BE2A352EB406DE8", "uptime_ms": 84136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418774.9896781, "time": "2026-11-23T14:26:14.989+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000060001000237320c09dc70d7bf0000060600060000021eeffe6563f12325da8c3500897f9bc98090058b65b926f235baafee463669d381e4ecb149f2df9544", "bytes": 81}
+{"t": 1795418775.746167, "time": "2026-11-23T14:26:15.746+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418776.0135643, "time": "2026-11-23T14:26:16.013+07:00", "event": "mcu", "line": "DATA_ACK seq=12 status=0 attempts=1"}
+{"t": 1795418778.9281404, "time": "2026-11-23T14:26:18.928+07:00", "event": "mcu", "line": "SENSOR seq=13 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418779.7094831, "time": "2026-11-23T14:26:19.709+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418779.9862547, "time": "2026-11-23T14:26:19.986+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800000d000200017be2a352eb406de800000d050106000001238fa3f5ddb3c91fd1a07b8658039213ba5c9c78e1462a62aeb9767c69342ba93f73c5f472520d7ecd76b9363374", "bytes": 86}
+{"t": 1795418779.9873238, "time": "2026-11-23T14:26:19.987+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 13, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418779.9898741, "time": "2026-11-23T14:26:19.989+07:00", "event": "telemetry", "node": 2, "seq": 13, "boot": "7BE2A352EB406DE8", "uptime_ms": 89136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418779.99139, "time": "2026-11-23T14:26:19.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000070001000237320c09dc70d7bf0000070600060000021ec53e8e4d0a4e97efeff165904384b86742c2a5d712dff5ae8832ef7c46fc7fc6110f16fb23bfa897", "bytes": 81}
+{"t": 1795418780.7472258, "time": "2026-11-23T14:26:20.747+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418781.0129995, "time": "2026-11-23T14:26:21.012+07:00", "event": "mcu", "line": "DATA_ACK seq=13 status=0 attempts=1"}
+{"t": 1795418783.9282372, "time": "2026-11-23T14:26:23.928+07:00", "event": "mcu", "line": "SENSOR seq=14 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418784.7057483, "time": "2026-11-23T14:26:24.705+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418784.8561926, "time": "2026-11-23T14:26:24.856+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418784.8857832, "time": "2026-11-23T14:26:24.885+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=5 failed=0 controls=0 rejected=0 rx=7 tx=14 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418784.8929274, "time": "2026-11-23T14:26:24.892+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418784.983563, "time": "2026-11-23T14:26:24.983+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800000e000200017be2a352eb406de800000e050106000001239fc55ac2c2fb488980f22b80531554e48a5f2518165856cbc63f82bfc1e4a6ebf8dc69bd08a076c6e17f9f57f8", "bytes": 86}
+{"t": 1795418784.9855716, "time": "2026-11-23T14:26:24.985+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 14, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418784.9870877, "time": "2026-11-23T14:26:24.987+07:00", "event": "telemetry", "node": 2, "seq": 14, "boot": "7BE2A352EB406DE8", "uptime_ms": 94136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418784.9888778, "time": "2026-11-23T14:26:24.988+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000080001000237320c09dc70d7bf0000080600060000021e7aa06678ecaf060346669651f96f2030dcd9af468d6a212da5aeaaf9f8a45f87d451660970349692", "bytes": 81}
+{"t": 1795418785.7445002, "time": "2026-11-23T14:26:25.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418786.0157564, "time": "2026-11-23T14:26:26.015+07:00", "event": "mcu", "line": "DATA_ACK seq=14 status=0 attempts=1"}
+{"t": 1795418788.9295042, "time": "2026-11-23T14:26:28.929+07:00", "event": "mcu", "line": "SENSOR seq=15 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418789.7075098, "time": "2026-11-23T14:26:29.707+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418789.986987, "time": "2026-11-23T14:26:29.986+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800000f000200017be2a352eb406de800000f05010600000123c957f068d6310a618e0d96350db062e9de20b8be9db07cf533fa857f46ae76fc1121b8d511c480d4fc7631fafe", "bytes": 86}
+{"t": 1795418789.988518, "time": "2026-11-23T14:26:29.988+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 15, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418789.9905183, "time": "2026-11-23T14:26:29.990+07:00", "event": "telemetry", "node": 2, "seq": 15, "boot": "7BE2A352EB406DE8", "uptime_ms": 99136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418789.9915202, "time": "2026-11-23T14:26:29.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000090001000237320c09dc70d7bf0000090600060000021ee5640200fa90ad1d47c9018e7fd8bcc2bf811931f2c8448ac9f7301038110726c6987d114f3de8f4", "bytes": 81}
+{"t": 1795418790.7456477, "time": "2026-11-23T14:26:30.745+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418791.0163708, "time": "2026-11-23T14:26:31.016+07:00", "event": "mcu", "line": "DATA_ACK seq=15 status=0 attempts=1"}
+{"t": 1795418793.931298, "time": "2026-11-23T14:26:33.931+07:00", "event": "mcu", "line": "SENSOR seq=16 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418794.7078605, "time": "2026-11-23T14:26:34.707+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418794.9852335, "time": "2026-11-23T14:26:34.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000010000200017be2a352eb406de80000100501060000012338ff644ff4845b48368ce5c8d110bd71db93d80545fcc867ddc144856ddada33d16349e4c875939a5d99698092", "bytes": 86}
+{"t": 1795418794.986751, "time": "2026-11-23T14:26:34.986+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 16, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418794.988765, "time": "2026-11-23T14:26:34.988+07:00", "event": "telemetry", "node": 2, "seq": 16, "boot": "7BE2A352EB406DE8", "uptime_ms": 104136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418794.989776, "time": "2026-11-23T14:26:34.989+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00000a0001000237320c09dc70d7bf00000a0600060000021e7bc698b3a925f38a377aa67fb61460627dff086f2873ca4f9cd747e3a75b45e8be3e3436498d2142", "bytes": 81}
+{"t": 1795418795.744846, "time": "2026-11-23T14:26:35.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418796.0108771, "time": "2026-11-23T14:26:36.010+07:00", "event": "mcu", "line": "DATA_ACK seq=16 status=0 attempts=1"}
+{"t": 1795418798.9288259, "time": "2026-11-23T14:26:38.928+07:00", "event": "mcu", "line": "SENSOR seq=17 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418799.7070642, "time": "2026-11-23T14:26:39.707+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418799.8587854, "time": "2026-11-23T14:26:39.858+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418799.8884118, "time": "2026-11-23T14:26:39.888+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=8 failed=0 controls=0 rejected=0 rx=10 tx=17 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418799.8964956, "time": "2026-11-23T14:26:39.896+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418799.9867253, "time": "2026-11-23T14:26:39.986+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000011000200017be2a352eb406de800001105010600000123a161146bdf388880cc7c8aa1fa9add2f54997b1afea033d30ae902a3d20172dfd950857d5406fbe388bba84a06", "bytes": 86}
+{"t": 1795418799.9887366, "time": "2026-11-23T14:26:39.988+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 17, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418799.9900894, "time": "2026-11-23T14:26:39.990+07:00", "event": "telemetry", "node": 2, "seq": 17, "boot": "7BE2A352EB406DE8", "uptime_ms": 109136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418799.9911065, "time": "2026-11-23T14:26:39.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00000b0001000237320c09dc70d7bf00000b0600060000021e174fcd83a76aa6766cf303fd25da678b0efc599980b750e9a84e4ce5da16a6292f5d5f4b8565d60e", "bytes": 81}
+{"t": 1795418800.7477896, "time": "2026-11-23T14:26:40.747+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418801.0148892, "time": "2026-11-23T14:26:41.014+07:00", "event": "mcu", "line": "DATA_ACK seq=17 status=0 attempts=1"}
+{"t": 1795418803.9291005, "time": "2026-11-23T14:26:43.929+07:00", "event": "mcu", "line": "SENSOR seq=18 valid=1 die_temp_centi=2801 vdda_mv=3371 raw_temp=781 raw_vref=1485 pulse_us=0 rc=0"}
+{"t": 1795418804.7068155, "time": "2026-11-23T14:26:44.706+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418804.9857605, "time": "2026-11-23T14:26:44.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000012000200017be2a352eb406de8000012050106000001233d85f8c1b66445b91496662e6638cef1a2b957877fed180df1a292bcab05f963f17e49a4e11921274dffdb83a8", "bytes": 86}
+{"t": 1795418804.9877715, "time": "2026-11-23T14:26:44.987+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 18, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418804.9898038, "time": "2026-11-23T14:26:44.989+07:00", "event": "telemetry", "node": 2, "seq": 18, "boot": "7BE2A352EB406DE8", "uptime_ms": 114136, "die_temp_c": 28.01, "vdda_mv": 3371, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1485, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418804.990803, "time": "2026-11-23T14:26:44.990+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00000c0001000237320c09dc70d7bf00000c0600060000021e3d11410a09850276924d87403ab53d3eae6b53ad319cbaf77fd1777424133a71768935c6ee02b366", "bytes": 81}
+{"t": 1795418805.7472272, "time": "2026-11-23T14:26:45.747+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418806.0140522, "time": "2026-11-23T14:26:46.014+07:00", "event": "mcu", "line": "DATA_ACK seq=18 status=0 attempts=1"}
+{"t": 1795418808.92712, "time": "2026-11-23T14:26:48.927+07:00", "event": "mcu", "line": "SENSOR seq=19 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418809.704626, "time": "2026-11-23T14:26:49.704+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418809.9877813, "time": "2026-11-23T14:26:49.987+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000013000200017be2a352eb406de800001305010600000123ff1d60a7a7cb344aecb6d989adaaf4ba6290e6980b269b37b5dade710eab4189f74fde0571128642efb287ba87", "bytes": 86}
+{"t": 1795418809.9898298, "time": "2026-11-23T14:26:49.989+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 19, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418809.9908266, "time": "2026-11-23T14:26:49.990+07:00", "event": "telemetry", "node": 2, "seq": 19, "boot": "7BE2A352EB406DE8", "uptime_ms": 119136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418809.9931552, "time": "2026-11-23T14:26:49.993+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00000d0001000237320c09dc70d7bf00000d0600060000021e969faf3919d7bb5befcdc6d9b2ec974f19e834c606739adb9b6e076762f5d54d4ae5ac470fcdfbee", "bytes": 81}
+{"t": 1795418810.7484746, "time": "2026-11-23T14:26:50.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418811.0166254, "time": "2026-11-23T14:26:51.016+07:00", "event": "mcu", "line": "DATA_ACK seq=19 status=0 attempts=1"}
+{"t": 1795418813.9300022, "time": "2026-11-23T14:26:53.930+07:00", "event": "mcu", "line": "SENSOR seq=20 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418814.7070768, "time": "2026-11-23T14:26:54.707+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418814.8582606, "time": "2026-11-23T14:26:54.858+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418814.8880982, "time": "2026-11-23T14:26:54.888+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=11 failed=0 controls=0 rejected=0 rx=13 tx=20 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418814.8956738, "time": "2026-11-23T14:26:54.895+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418814.9869406, "time": "2026-11-23T14:26:54.986+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000014000200017be2a352eb406de80000140501060000012399cfb661ccbaaaa55d29ee05a9c6f8eb272b8074020e9825a0b10c2f887205600f86180dc632551b190ec008ad", "bytes": 86}
+{"t": 1795418814.9894574, "time": "2026-11-23T14:26:54.989+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 20, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418814.9904592, "time": "2026-11-23T14:26:54.990+07:00", "event": "telemetry", "node": 2, "seq": 20, "boot": "7BE2A352EB406DE8", "uptime_ms": 124136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418814.9924567, "time": "2026-11-23T14:26:54.992+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00000e0001000237320c09dc70d7bf00000e0600060000021efb133cf5f11a6218bd764882d785844b568f0dae01f899e94aa3819b58c77cef6f6ac0fa1f583974", "bytes": 81}
+{"t": 1795418815.7485082, "time": "2026-11-23T14:26:55.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418816.016154, "time": "2026-11-23T14:26:56.016+07:00", "event": "mcu", "line": "DATA_ACK seq=20 status=0 attempts=1"}
+{"t": 1795418818.931234, "time": "2026-11-23T14:26:58.931+07:00", "event": "mcu", "line": "SENSOR seq=21 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418819.709731, "time": "2026-11-23T14:26:59.709+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418819.9834588, "time": "2026-11-23T14:26:59.983+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000015000200017be2a352eb406de800001505010600000123ff32ac9d8028681a9877f35c6304927103622c6cab443de92b7642f5e7778545320e1b277957d42819b7252113", "bytes": 86}
+{"t": 1795418819.9855723, "time": "2026-11-23T14:26:59.985+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 21, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418819.986583, "time": "2026-11-23T14:26:59.986+07:00", "event": "telemetry", "node": 2, "seq": 21, "boot": "7BE2A352EB406DE8", "uptime_ms": 129136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418819.9885824, "time": "2026-11-23T14:26:59.988+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00000f0001000237320c09dc70d7bf00000f0600060000021eee1cb353b6742284f6634da67e1ed433c7be3d7f02fc2e99712db10c3b36b2ce0d98a94325e71ce9", "bytes": 81}
+{"t": 1795418820.7436733, "time": "2026-11-23T14:27:00.743+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418821.0132363, "time": "2026-11-23T14:27:01.013+07:00", "event": "mcu", "line": "DATA_ACK seq=21 status=0 attempts=1"}
+{"t": 1795418823.926325, "time": "2026-11-23T14:27:03.926+07:00", "event": "mcu", "line": "SENSOR seq=22 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418824.7048929, "time": "2026-11-23T14:27:04.704+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418824.984915, "time": "2026-11-23T14:27:04.984+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000016000200017be2a352eb406de800001605010600000123c9d1aa792dd29fd5fdcf73bbd8ca3af6ea4b8361fa6d4165b74cf8de97be58e8ee5c257d6b7333b153bff2b7be", "bytes": 86}
+{"t": 1795418824.986929, "time": "2026-11-23T14:27:04.986+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 22, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418824.9889252, "time": "2026-11-23T14:27:04.988+07:00", "event": "telemetry", "node": 2, "seq": 22, "boot": "7BE2A352EB406DE8", "uptime_ms": 134136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418824.9899223, "time": "2026-11-23T14:27:04.989+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000100001000237320c09dc70d7bf0000100600060000021e547609c558fab4e60f649be341c67ff40b403d99e6f5a3a3c069c78f30674e276cb0dbf6da658b76", "bytes": 81}
+{"t": 1795418825.745264, "time": "2026-11-23T14:27:05.745+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418826.0143366, "time": "2026-11-23T14:27:06.014+07:00", "event": "mcu", "line": "DATA_ACK seq=22 status=0 attempts=1"}
+{"t": 1795418828.931232, "time": "2026-11-23T14:27:08.931+07:00", "event": "mcu", "line": "SENSOR seq=23 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418829.7063408, "time": "2026-11-23T14:27:09.706+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418829.8558178, "time": "2026-11-23T14:27:09.855+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418829.8851764, "time": "2026-11-23T14:27:09.885+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=14 failed=0 controls=0 rejected=0 rx=16 tx=23 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418829.892761, "time": "2026-11-23T14:27:09.892+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418829.9867837, "time": "2026-11-23T14:27:09.986+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000017000200017be2a352eb406de8000017050106000001238fce3a84e7ab03066a06bc8fabc3984129951c7be2b3247cfe5f081c32bc89c95bf35bc3d034e6bce6cec5e15c", "bytes": 86}
+{"t": 1795418829.9887953, "time": "2026-11-23T14:27:09.988+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 23, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418829.9907947, "time": "2026-11-23T14:27:09.990+07:00", "event": "telemetry", "node": 2, "seq": 23, "boot": "7BE2A352EB406DE8", "uptime_ms": 139136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418829.9923024, "time": "2026-11-23T14:27:09.992+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000110001000237320c09dc70d7bf0000110600060000021e101fad902ab38586aab068a10da520e4040c2ed9b08561d5c90abbb641c8da41fe251d813b0e3219", "bytes": 81}
+{"t": 1795418830.748319, "time": "2026-11-23T14:27:10.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418831.0124118, "time": "2026-11-23T14:27:11.012+07:00", "event": "mcu", "line": "DATA_ACK seq=23 status=0 attempts=1"}
+{"t": 1795418833.927701, "time": "2026-11-23T14:27:13.927+07:00", "event": "mcu", "line": "SENSOR seq=24 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418834.7085786, "time": "2026-11-23T14:27:14.708+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418834.9881468, "time": "2026-11-23T14:27:14.988+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000018000200017be2a352eb406de800001805010600000123253b296099148fc9dcb83c31520bd378258bfb021ec7a304e53b69000f22646548d71a4263c213f98f4b287eeb", "bytes": 86}
+{"t": 1795418834.989165, "time": "2026-11-23T14:27:14.989+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 24, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418834.991436, "time": "2026-11-23T14:27:14.991+07:00", "event": "telemetry", "node": 2, "seq": 24, "boot": "7BE2A352EB406DE8", "uptime_ms": 144136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418834.9935, "time": "2026-11-23T14:27:14.993+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000120001000237320c09dc70d7bf0000120600060000021e437efc1b82ea6e17763c66fe65b21bccbff503df8030ec7d96c7c88ac77bfe6de63ac7cea34769f8", "bytes": 81}
+{"t": 1795418835.7487488, "time": "2026-11-23T14:27:15.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418836.017614, "time": "2026-11-23T14:27:16.017+07:00", "event": "mcu", "line": "DATA_ACK seq=24 status=0 attempts=1"}
+{"t": 1795418838.9299023, "time": "2026-11-23T14:27:18.929+07:00", "event": "mcu", "line": "SENSOR seq=25 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418839.7070985, "time": "2026-11-23T14:27:19.707+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418839.9871438, "time": "2026-11-23T14:27:19.987+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000019000200017be2a352eb406de8000019050106000001236847139d05af174ab3ebb148f489b3090f2c538ac98edd50112b8185fe77fb51e5f8d5cb7b3e187fef1aafdbc1", "bytes": 86}
+{"t": 1795418839.9881577, "time": "2026-11-23T14:27:19.988+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 25, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418839.9904683, "time": "2026-11-23T14:27:19.990+07:00", "event": "telemetry", "node": 2, "seq": 25, "boot": "7BE2A352EB406DE8", "uptime_ms": 149136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418839.9924662, "time": "2026-11-23T14:27:19.992+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000130001000237320c09dc70d7bf0000130600060000021e22eb1e2d0f7582a72dcf511f9043c0661fe7d19fa836383ec2ad0931c9db9579b71e9818e4df658d", "bytes": 81}
+{"t": 1795418840.7482655, "time": "2026-11-23T14:27:20.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418841.0144837, "time": "2026-11-23T14:27:21.014+07:00", "event": "mcu", "line": "DATA_ACK seq=25 status=0 attempts=1"}
+{"t": 1795418843.9270265, "time": "2026-11-23T14:27:23.927+07:00", "event": "mcu", "line": "SENSOR seq=26 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418844.7068157, "time": "2026-11-23T14:27:24.706+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418844.8574748, "time": "2026-11-23T14:27:24.857+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418844.8873224, "time": "2026-11-23T14:27:24.887+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=17 failed=0 controls=0 rejected=0 rx=19 tx=26 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418844.894991, "time": "2026-11-23T14:27:24.894+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418844.9856868, "time": "2026-11-23T14:27:24.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800001a000200017be2a352eb406de800001a0501060000012391ca900895f9870d45eb405ba8dd61041f8c06d9c32b3d938287c56a38a193d7e1045d9261723adedca9a65904", "bytes": 86}
+{"t": 1795418844.9877076, "time": "2026-11-23T14:27:24.987+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 26, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418844.98961, "time": "2026-11-23T14:27:24.989+07:00", "event": "telemetry", "node": 2, "seq": 26, "boot": "7BE2A352EB406DE8", "uptime_ms": 154136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418844.990759, "time": "2026-11-23T14:27:24.990+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000140001000237320c09dc70d7bf0000140600060000021e6a39bca3aa4de2479779e7c3a07ff320c1d255d3054e26c3d2dbcca3ca8a964a97433d6dcd41cb43", "bytes": 81}
+{"t": 1795418845.7463446, "time": "2026-11-23T14:27:25.746+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418846.014206, "time": "2026-11-23T14:27:26.014+07:00", "event": "mcu", "line": "DATA_ACK seq=26 status=0 attempts=1"}
+{"t": 1795418848.9282568, "time": "2026-11-23T14:27:28.928+07:00", "event": "mcu", "line": "SENSOR seq=27 valid=1 die_temp_centi=2801 vdda_mv=3371 raw_temp=781 raw_vref=1485 pulse_us=0 rc=0"}
+{"t": 1795418849.7046757, "time": "2026-11-23T14:27:29.704+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418849.983267, "time": "2026-11-23T14:27:29.983+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800001b000200017be2a352eb406de800001b05010600000123f0cbfc796b1cee0682c9f47009733d0cfe29d558b9d2952a64301f93d89797e7102967c61119eb37ec4eb15882", "bytes": 86}
+{"t": 1795418849.9857888, "time": "2026-11-23T14:27:29.985+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 27, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418849.987142, "time": "2026-11-23T14:27:29.987+07:00", "event": "telemetry", "node": 2, "seq": 27, "boot": "7BE2A352EB406DE8", "uptime_ms": 159136, "die_temp_c": 28.01, "vdda_mv": 3371, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1485, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418849.9891524, "time": "2026-11-23T14:27:29.989+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000150001000237320c09dc70d7bf0000150600060000021e109624edb04900a33b661e1e31a0e8a2ed00b7ffffa3f45d6f583bd18e28a32a6852e0e3233b7925", "bytes": 81}
+{"t": 1795418850.7456229, "time": "2026-11-23T14:27:30.745+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418851.013107, "time": "2026-11-23T14:27:31.013+07:00", "event": "mcu", "line": "DATA_ACK seq=27 status=0 attempts=1"}
+{"t": 1795418853.9318318, "time": "2026-11-23T14:27:33.931+07:00", "event": "mcu", "line": "SENSOR seq=28 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418854.7083533, "time": "2026-11-23T14:27:34.708+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418854.985217, "time": "2026-11-23T14:27:34.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800001c000200017be2a352eb406de800001c05010600000123346ad65087ab7603b2255e38b06269c8d8a0c6ee70e20f1a7b9f7eb2d6edcf25ec78bda7d050022f017a5ab94a", "bytes": 86}
+{"t": 1795418854.9867685, "time": "2026-11-23T14:27:34.986+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 28, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418854.9887943, "time": "2026-11-23T14:27:34.988+07:00", "event": "telemetry", "node": 2, "seq": 28, "boot": "7BE2A352EB406DE8", "uptime_ms": 164136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418854.991102, "time": "2026-11-23T14:27:34.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000160001000237320c09dc70d7bf0000160600060000021efeb52d112e7b4069b3f284d3aea9b367b44da7fc7ead1d2e9c10ac09118bd528830779b2b22ad23c", "bytes": 81}
+{"t": 1795418855.7456198, "time": "2026-11-23T14:27:35.745+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418856.0124545, "time": "2026-11-23T14:27:36.012+07:00", "event": "mcu", "line": "DATA_ACK seq=28 status=0 attempts=1"}
+{"t": 1795418858.9285102, "time": "2026-11-23T14:27:38.928+07:00", "event": "mcu", "line": "SENSOR seq=29 valid=1 die_temp_centi=2801 vdda_mv=3371 raw_temp=781 raw_vref=1485 pulse_us=0 rc=0"}
+{"t": 1795418859.7056324, "time": "2026-11-23T14:27:39.705+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418859.8545885, "time": "2026-11-23T14:27:39.854+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418859.884525, "time": "2026-11-23T14:27:39.884+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=20 failed=0 controls=0 rejected=0 rx=22 tx=29 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418859.8915052, "time": "2026-11-23T14:27:39.891+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418859.985051, "time": "2026-11-23T14:27:39.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800001d000200017be2a352eb406de800001d05010600000123074e338559ae90adcfaa7a771bc88fb1e5eede4d168a3fb7567542f463f8c9458eaee6d347606edd0d13be973f", "bytes": 86}
+{"t": 1795418859.9870665, "time": "2026-11-23T14:27:39.987+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 29, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418859.9880693, "time": "2026-11-23T14:27:39.988+07:00", "event": "telemetry", "node": 2, "seq": 29, "boot": "7BE2A352EB406DE8", "uptime_ms": 169136, "die_temp_c": 28.01, "vdda_mv": 3371, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1485, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418859.9900684, "time": "2026-11-23T14:27:39.990+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000170001000237320c09dc70d7bf0000170600060000021eb0b3e1f7e93516dedf860db3d8b852c257ca4866ca7f5b911076ab90a261d0d6be44af01428485ba", "bytes": 81}
+{"t": 1795418860.7449856, "time": "2026-11-23T14:27:40.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418861.0127385, "time": "2026-11-23T14:27:41.012+07:00", "event": "mcu", "line": "DATA_ACK seq=29 status=0 attempts=1"}
+{"t": 1795418863.9313593, "time": "2026-11-23T14:27:43.931+07:00", "event": "mcu", "line": "SENSOR seq=30 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418864.7052274, "time": "2026-11-23T14:27:44.705+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418864.9835098, "time": "2026-11-23T14:27:44.983+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800001e000200017be2a352eb406de800001e05010600000123775f719f33b1bb304349af2c179631ae718b97f33794adaaea6c6cad4f00aefaf2ba4a70de17874c54b9b29398", "bytes": 86}
+{"t": 1795418864.9850256, "time": "2026-11-23T14:27:44.985+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 30, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418864.9860353, "time": "2026-11-23T14:27:44.986+07:00", "event": "telemetry", "node": 2, "seq": 30, "boot": "7BE2A352EB406DE8", "uptime_ms": 174136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418864.9890668, "time": "2026-11-23T14:27:44.989+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000180001000237320c09dc70d7bf0000180600060000021ed4dd73bfc9ef7338cb460e5736c328ce2ffaa122ae80d9c978156860b44132010c1ed1222ab63f06", "bytes": 81}
+{"t": 1795418865.7449195, "time": "2026-11-23T14:27:45.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418866.0113592, "time": "2026-11-23T14:27:46.011+07:00", "event": "mcu", "line": "DATA_ACK seq=30 status=0 attempts=1"}
+{"t": 1795418868.9311044, "time": "2026-11-23T14:27:48.931+07:00", "event": "mcu", "line": "SENSOR seq=31 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418869.708864, "time": "2026-11-23T14:27:49.708+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418869.9880373, "time": "2026-11-23T14:27:49.988+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de800001f000200017be2a352eb406de800001f050106000001233522a457e2499dad3ec3ebe4008efdeb81b422fde192466aef605db230ffcc91e8068c2250d00fad9160854600", "bytes": 86}
+{"t": 1795418869.9901936, "time": "2026-11-23T14:27:49.990+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 31, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418869.992729, "time": "2026-11-23T14:27:49.992+07:00", "event": "telemetry", "node": 2, "seq": 31, "boot": "7BE2A352EB406DE8", "uptime_ms": 179136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418869.9943924, "time": "2026-11-23T14:27:49.994+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf0000190001000237320c09dc70d7bf0000190600060000021e968d5ad13cf03b0fbcef1e1b3f5069aba693d741c7a04cb7abb433f4dfefad5c1399ccd4c4036906", "bytes": 81}
+{"t": 1795418870.7505646, "time": "2026-11-23T14:27:50.750+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418871.0195043, "time": "2026-11-23T14:27:51.019+07:00", "event": "mcu", "line": "DATA_ACK seq=31 status=0 attempts=1"}
+{"t": 1795418873.9318767, "time": "2026-11-23T14:27:53.931+07:00", "event": "mcu", "line": "SENSOR seq=32 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418874.705568, "time": "2026-11-23T14:27:54.705+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418874.8549523, "time": "2026-11-23T14:27:54.854+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418874.8849216, "time": "2026-11-23T14:27:54.884+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=23 failed=0 controls=0 rejected=0 rx=25 tx=32 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418874.8923416, "time": "2026-11-23T14:27:54.892+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418874.9883115, "time": "2026-11-23T14:27:54.988+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000020000200017be2a352eb406de80000200501060000012372a66dfaa2adf88662f34c694805143f8f1874616189c2395568ac45b3f7b33347e5ebea9c897728acead52539", "bytes": 86}
+{"t": 1795418874.9903288, "time": "2026-11-23T14:27:54.990+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 32, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418874.9923277, "time": "2026-11-23T14:27:54.992+07:00", "event": "telemetry", "node": 2, "seq": 32, "boot": "7BE2A352EB406DE8", "uptime_ms": 184136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418874.9933429, "time": "2026-11-23T14:27:54.993+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00001a0001000237320c09dc70d7bf00001a0600060000021e7b6fd8cecbb0a427c3028087e418b39dd93efd839e37d05aba33c4e5e2274bfdb63036d5e2b6f516", "bytes": 81}
+{"t": 1795418875.748062, "time": "2026-11-23T14:27:55.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418876.0160387, "time": "2026-11-23T14:27:56.016+07:00", "event": "mcu", "line": "DATA_ACK seq=32 status=0 attempts=1"}
+{"t": 1795418878.928413, "time": "2026-11-23T14:27:58.928+07:00", "event": "mcu", "line": "SENSOR seq=33 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418879.7076132, "time": "2026-11-23T14:27:59.707+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418879.9871607, "time": "2026-11-23T14:27:59.987+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000021000200017be2a352eb406de8000021050106000001231ef5f23a6baef5e8919813e61daca51f4cc5a7111ed432871e4547af68673e295b4ffd97fbaffc2641125c9f8f", "bytes": 86}
+{"t": 1795418879.9891686, "time": "2026-11-23T14:27:59.989+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 33, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418879.9901705, "time": "2026-11-23T14:27:59.990+07:00", "event": "telemetry", "node": 2, "seq": 33, "boot": "7BE2A352EB406DE8", "uptime_ms": 189136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418879.9911678, "time": "2026-11-23T14:27:59.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00001b0001000237320c09dc70d7bf00001b0600060000021e274552112e14f367162a9babefc8143c718df0cb745d381dfe791b7ab4390da226f180148b84513c", "bytes": 81}
+{"t": 1795418880.7484329, "time": "2026-11-23T14:28:00.748+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418881.014997, "time": "2026-11-23T14:28:01.014+07:00", "event": "mcu", "line": "DATA_ACK seq=33 status=0 attempts=1"}
+{"t": 1795418883.9273918, "time": "2026-11-23T14:28:03.927+07:00", "event": "mcu", "line": "SENSOR seq=34 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418884.7048476, "time": "2026-11-23T14:28:04.704+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418884.9863837, "time": "2026-11-23T14:28:04.986+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000022000200017be2a352eb406de8000022050106000001239decb27e83ac6b7dd4d843b0aa6fa719f31def80aa5d1b0e96e4e134ff1fdddca1e432796c2b2950d7cd5d8f7c", "bytes": 86}
+{"t": 1795418884.988444, "time": "2026-11-23T14:28:04.988+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 34, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418884.990447, "time": "2026-11-23T14:28:04.990+07:00", "event": "telemetry", "node": 2, "seq": 34, "boot": "7BE2A352EB406DE8", "uptime_ms": 194136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418884.9914467, "time": "2026-11-23T14:28:04.991+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00001c0001000237320c09dc70d7bf00001c0600060000021e801847c9c7997d23ac80311256ce85083f7d2235af6f573f8191d70eae8ee84f15cd558ce3bac47b", "bytes": 81}
+{"t": 1795418885.747361, "time": "2026-11-23T14:28:05.747+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418886.0131958, "time": "2026-11-23T14:28:06.013+07:00", "event": "mcu", "line": "DATA_ACK seq=34 status=0 attempts=1"}
+{"t": 1795418888.9266987, "time": "2026-11-23T14:28:08.926+07:00", "event": "mcu", "line": "SENSOR seq=35 valid=1 die_temp_centi=2774 vdda_mv=3368 raw_temp=781 raw_vref=1486 pulse_us=0 rc=0"}
+{"t": 1795418889.7101376, "time": "2026-11-23T14:28:09.710+07:00", "event": "mcu", "line": "RADIO OK"}
+{"t": 1795418889.8580046, "time": "2026-11-23T14:28:09.858+07:00", "event": "debug_command", "command": "STATUS"}
+{"t": 1795418889.8880093, "time": "2026-11-23T14:28:09.888+07:00", "event": "mcu", "line": "STATUS id=2 net=9729 role=0 eui=[DevEUI-2] boot=7BE2A352EB406DE8 joined=1 sleeping=0 interval=5000 acked=26 failed=0 controls=0 rejected=0 rx=28 tx=35 crc=0 auth=0 replay=0 dup=0 forwarded=0 uart_errors=0 overflow=0 parse=0 radio_errors=0 app_auth=0"}
+{"t": 1795418889.8955274, "time": "2026-11-23T14:28:09.895+07:00", "event": "mcu", "line": "HARDWARE servo_enabled=0 timer_running=0 pwm_channel=0 pa8_mode=3 adc_ready=1"}
+{"t": 1795418889.9850535, "time": "2026-11-23T14:28:09.985+07:00", "event": "rf_rx", "raw": "4c4d0126010100027be2a352eb406de8000023000200017be2a352eb406de80000230501060000012357e44469569d25a05e303c4c21f0b607f570aab981b3c6ec36de233ef62045dbeb44d02d2a8fd76c68690629a8", "bytes": 86}
+{"t": 1795418889.9871435, "time": "2026-11-23T14:28:09.987+07:00", "event": "app_rx", "src": 2, "dst": 1, "kind": 5, "seq": 35, "boot": "7BE2A352EB406DE8", "hops": 1, "duplicate": false}
+{"t": 1795418889.9881415, "time": "2026-11-23T14:28:09.988+07:00", "event": "telemetry", "node": 2, "seq": 35, "boot": "7BE2A352EB406DE8", "uptime_ms": 199136, "die_temp_c": 27.74, "vdda_mv": 3368, "pulse_us": 0, "raw_temp": 781, "raw_vref": 1486, "valid": true, "role": 0, "sensor_error": 0, "hops": 1}
+{"t": 1795418889.990141, "time": "2026-11-23T14:28:09.990+07:00", "event": "rf_tx", "raw": "4c4d01260101000137320c09dc70d7bf00001d0001000237320c09dc70d7bf00001d0600060000021e40833e5f5d82e7c8f15cb466db28fc2b0da5ffdf50c1f6eb3704540113d38bbc8009810f636d4565", "bytes": 81}
+{"t": 1795418890.744724, "time": "2026-11-23T14:28:10.744+07:00", "event": "radio_line", "line": "OK"}
+{"t": 1795418891.0112023, "time": "2026-11-23T14:28:11.011+07:00", "event": "mcu", "line": "DATA_ACK seq=35 status=0 attempts=1"}
+{"t": 1795418893.3458936, "time": "2026-11-23T14:28:13.345+07:00", "event": "temperature_stop", "snapshot": {"epoch": "37320C09DC70D7BF", "stats": {"rx": 29, "delivered": 29, "tx": 29}, "nodes": {"2": {"boot": "7BE2A352EB406DE8", "role": 0, "last_seen": 19544.75, "online": true, "interval_ms": 5000, "sleep_until": 0}}, "routes": {"2": {"next": 2, "cost": 1, "fixed": false, "seen": 19544.75}}, "telemetry_count": 27, "pending": []}}

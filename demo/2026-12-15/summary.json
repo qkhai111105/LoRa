@@ -1,0 +1,98 @@
+{
+  "mode": "physical bench RF",
+  "date": "2026-12-15T13:48:44.952727+07:00",
+  "frequency_hz": 922000000,
+  "bandwidth_khz": 125,
+  "sf": 7,
+  "power_dbm": 2,
+  "commands": [],
+  "target_observation_s": 86400.0,
+  "completed_requested_passive_observation": false,
+  "nominal_period_s": 60,
+  "status": "stopped",
+  "raw_log": "gateway_20261215_134844_951917.jsonl",
+  "temporary_windows_awake_request": true,
+  "window": {
+    "start": 16591.785329,
+    "end": 27808.4084416,
+    "drain_end": 27808.4084416
+  },
+  "stop_reason": "Stop file detected",
+  "actual_passive_observation_s": 11216.621,
+  "duration_s": 11216.623,
+  "nodes": [
+    {
+      "node": 2,
+      "attempted": 185,
+      "received": 185,
+      "retransmissions_in_window": 28,
+      "tx_without_boot": 0,
+      "received_without_tx_marker": 0,
+      "offline_events": 0,
+      "boot_changes": 0,
+      "boot_ids": [
+        "471F1FACB1D3C77C"
+      ],
+      "lost": 0,
+      "delivery_pct": 100.0,
+      "median_tx_to_rx_ms": 1071.3,
+      "application_goodput_bps": 3.56,
+      "max_data_gap_s": 123.064,
+      "accepted_during_observation": 185,
+      "exceeded_diagnostic_gap_limit": false
+    },
+    {
+      "node": 3,
+      "attempted": 184,
+      "received": 184,
+      "retransmissions_in_window": 28,
+      "tx_without_boot": 0,
+      "received_without_tx_marker": 0,
+      "offline_events": 0,
+      "boot_changes": 0,
+      "boot_ids": [
+        "45152DBBD3EDEC61"
+      ],
+      "lost": 0,
+      "delivery_pct": 100.0,
+      "median_tx_to_rx_ms": 458.0,
+      "application_goodput_bps": 3.54,
+      "max_data_gap_s": 100.14,
+      "accepted_during_observation": 184,
+      "exceeded_diagnostic_gap_limit": false
+    }
+  ],
+  "invalid_log_records": 0,
+  "data_definition": "Unique NodeID/BootID/Seq with source UART attempt=0, matched to authenticated DATA by end of drain; unbound markers excluded and counted",
+  "latency_definition": "PC monotonic time from source UART TX marker to authenticated gateway DATA; includes UART and software",
+  "goodput_definition": "Matched 27-byte LMv2 DATA application bodies divided by observation duration",
+  "gap_definition": "Largest gap between accepted gateway DATA, including observation boundaries and excluding drain",
+  "signal_summary": [
+    {
+      "receiver": "WB26 gateway",
+      "samples": 420,
+      "rssi_dbm": [
+        -57.0,
+        -15.0
+      ],
+      "snr_db": [
+        12.0,
+        14.0
+      ]
+    },
+    {
+      "receiver": "Ra-01SH node 3",
+      "samples": 2207,
+      "rssi_dbm": [
+        -71.0,
+        -39.0
+      ],
+      "snr_db": [
+        3.0,
+        13.5
+      ]
+    }
+  ],
+  "diagnostic_gap_limit_s": 180,
+  "completed_delivery_drain": false
+}

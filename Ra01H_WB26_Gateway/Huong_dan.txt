@@ -1,0 +1,131 @@
+Ghi chú cho repo GitHub
+Xem Huong_dan_build_va_nap.md và demo/README.md ở thư mục gốc.
+Các tên tệp HEX và JSON bên dưới là tên trong bộ bàn giao phòng thử.
+Bản GitHub tạo firmware từ mã nguồn và dùng cấu hình cục bộ mới.
+
+GATEWAY WB26 + PC VÀ HAI NODE LORA — 11/12/2026
+
+PHẦN CỨNG VÀ ĐỊA CHỈ
+
+  Gateway 1   PC + WB26 trên COM10, UART 9600.
+  Node 2      NUCLEO-C562RE + WB26, relay, log STM32 trên COM12.
+  Node 3      NUCLEO-L476RG + Ra-01SH, log STM32 trên COM19.
+
+Hai node gửi và nhận qua anten với gateway ở 922 MHz, SF7, BW125 kHz.
+Mỗi node dùng cùng tập lệnh LMv2. Node 2 giao tiếp UART với WB26 và
+Node 3 giao tiếp SPI với Ra-01SH. Hai node đọc cảm biến nhiệt độ trong chip.
+
+TẬP LỆNH CHUNG
+
+  NODES               Xem các node đã phát hiện và trạng thái đăng ký.
+  SAMPLE 2            Đo nhiệt độ trên STM32 C562RE của Node 2.
+  STATUS 3            Hỏi trạng thái của node số 3.
+  SAMPLE 3            Yêu cầu đo và trả về nhiệt độ bên trong chip STM32.
+  INTERVAL 3 15000    Đặt chu kỳ gửi là 15 giây.
+  QUIT                Dừng gateway và nhả cổng COM.
+
+Thay số 3 bằng ID của node đã nạp firmware và được cấp cấu hình LMv2.
+PC dùng cùng các lệnh trên cho mọi node đã tích hợp. gateway.py chuyển lệnh
+thành gói LMv2 có địa chỉ, mã xác thực, ACK và cơ chế gửi lại của Task 3.
+Trình điều khiển WB26 dùng AT qua UART. STM32 điều khiển radio qua SPI.
+Gateway tái sử dụng thư mục Task3_LoRa_Mesh_29-11-2026 nằm cạnh gói này.
+
+KIỂM TRA QUA USB TRÊN STM32 THẬT
+
+  python gateway.py --usb-bench-port COM19
+
+Dùng firmware môi trường nucleo_l476rg_usb_bench trên NUCLEO-L476RG.
+Ở chế độ này, các gói LMv2 đi qua USB ST-LINK ở 115200 baud. Các cảm biến
+và phần xử lý lệnh nằm trên STM32 thật. Gói thử này tắt phần vô tuyến.
+STM32_L476RG_USB_Bench.hex là ảnh firmware đã chạy trên NUCLEO-L476RG.
+Có thể dùng STM32CubeProgrammer với ST-LINK để nạp lại khi cần.
+
+Đã kiểm tra Node 3 đăng ký, STATUS 3 và SAMPLE 3 có ACK đúng số lệnh,
+và INTERVAL 3 15000 được chấp nhận. Hai lượt thử đọc nhiệt độ chip
+30,86 °C và 30,57 °C. VDDA đều 3,322 V. Lượt cuối có ADC nhiệt độ 943,
+ADC tham chiếu 1498, cờ valid=true, sensor_error=0. Xem Ket_qua_USB.json.
+
+CHẠY VÔ TUYẾN QUA WB26
+
+  python gateway.py --port COM10 --frequency 922000000
+
+COM10 dùng UART 9600 baud. Đóng cổng COM trong Hercules trước khi chạy.
+Mở Chay_Gateway.cmd trên máy này hoặc chạy lệnh trên. Dùng NODES để xem
+Node 2 và Node 3, rồi nhập SAMPLE 2 hoặc SAMPLE 3. Khi thoát, chương trình
+khôi phục và kiểm tra cấu hình LoRa đã đọc lúc vào.
+
+  Node 2   STM32_C562RE_Node2_Relay_WB26.hex cho NUCLEO-C562RE, bản đã nạp.
+           STM32_C562RE_Node2_WB26.hex là bản End Node.
+  Node 3   STM32_L476RG_Ra01SH_WB26.hex cho NUCLEO-L476RG.
+STM32_L476RG_Ra01SH_WB26.hex là firmware RF đã nạp và chạy trên board.
+
+Đã xác nhận qua anten trên hệ 1 gateway và 2 node. NODES thấy cả Node 2
+và Node 3 online trong cùng phiên. STATUS và SAMPLE đều nhận ACK đúng
+số lệnh và dữ liệu có số gói sau ACK của node. INTERVAL 2 18000 và
+INTERVAL 3 22000 được xác nhận riêng từng node trong phiên thử. Khi đăng ký
+lại, node nhận chu kỳ mặc định của cấu hình gateway.
+Xem Ket_qua_Gateway_2_node_RF.json để đối chiếu các lệnh và bản đo.
+
+KIỂM THỬ MESH HAI CHẶNG
+
+  Node 3 (Ra-01SH) -> Relay 2 (WB26) -> Gateway 1 (WB26 + PC)
+
+Tuyến thử được chỉ định qua Relay 2. Gateway ghi nhận và loại gói đi
+thẳng từ Node 3. Lệnh SAMPLE 3 được chuyển tiếp xuống Node 3. Gateway
+nhận lại ACK và gói dữ liệu 739 có nguồn Node 3, bên phát chặng cuối là
+Relay 2. Gateway đo 2 chặng và nhận nhiệt độ chip 30,00 °C.
+
+Trong lần tạm chuyển Node 2 sang End Node, gateway loại bản trực tiếp
+của gói 740. Sau khi bật lại vai trò relay, gateway nhận bản do Node 2
+chuyển tiếp. Xem Ket_qua_LoRa_Mesh_2_chang_RF.json.
+
+Các radio được đặt trên cùng bàn thử. Tuyến chỉ định chứng minh việc
+chuyển tiếp RF qua hai chặng. Khi kết thúc, tuyến thử được xóa và Node 2
+giữ vai trò relay. Chay_Gateway.cmd chạy cơ chế chọn tuyến thông thường.
+
+Cấu hình trên bàn thử là 922 MHz, SF7, BW125 kHz, CR4/5, preamble 8, CRC,
+IQ thường và sync word 0x1420 tại thanh ghi SX126x. Công suất cài đặt 2 dBm.
+Đã đối chiếu đúng dữ liệu nhị phân 9, 87 và 100 byte ở cả hai chiều.
+Lớp bao WB26 quan sát được là 68 | đích 8 byte | dữ liệu | FF.
+Firmware Node 3 dùng địa chỉ quảng bá ở lớp bao. Khung LMv2 bên trong
+chứa địa chỉ logic của node và được kiểm tra xác thực tại điểm đích.
+
+KẾT QUẢ NHẬN DIỆN PHẦN CỨNG
+
+  WB26 + PC trên COM10 trả lời AT và đọc lại được cấu hình LORA/RX.
+  STM32 trên COM19 nạp và kiểm tra firmware thành công qua ST-LINK.
+  SPI trên STM32 đọc được chuỗi SX1261 V2D 2D02 từ module trên bàn.
+  Sau khi kiểm tra lại dây, SPI và BUSY của Ra-01SH đều đã có phản hồi.
+  Sau khi thử cấu hình 922 MHz, WB26 đã được đưa về RX, 868 MHz, SF7, 2 dBm.
+  Hai cổng COM đã được nhả sau phép thử.
+
+Sơ đồ và firmware RF dùng Ra-01SH 803–930 MHz. Ra-01S có dải 410–525 MHz.
+Xác định phiên bản theo mã hoặc dải tần trên vỏ kim loại.
+
+Nếu đúng Ra-01SH, giữ các dây SPI, RST, DIO1 và nguồn hiện có rồi gắn
+thêm BUSY. Firmware dùng DIO2 nội bộ để chuyển thu/phát theo sơ đồ module.
+Để trống RXEN, TXEN, DIO2 và DIO3. Đặt USB ST-LINK phía trên khi đếm.
+Tất cả chân CN10 dưới đây ở cột sát chip.
+
+  Chân module    NUCLEO-L476RG                  Hàng từ trên
+  SCK            CN10-11 / PA5                  6
+  MISO           CN10-13 / PA6                  7
+  MOSI           CN10-15 / PA7                  8
+  NSS            CN10-17 / PB6                  9
+  BUSY           CN10-21 / PA9                 11
+  RST            CN10-29 / PB5                 15
+  DIO1           CN10-33 / PA10                17
+  3V3            CN7-16 / cột sát chip          8
+  GND            CN7-20 / cột sát chip         10
+
+Rút USB khi đổi dây. CN7-18 ở hàng 9 cấp 5 V. Dây 3V3 vào CN7-16 ở hàng 8.
+Sơ đồ trên áp dụng cho Ra-01SH thường có RXEN/TXEN. Nếu mã có hậu tố -P,
+đối chiếu datasheet của chính mẫu đó để xác định chân nguồn và mạch RF.
+
+Tài liệu đối chiếu
+  ST UM1724 Rev17, bảng 32, trang 62
+  Ai-Thinker Ra-01S và Ra-01SH Specification 1.1
+  Lierda WB26 AT Commands Rev1.0, mục 6.1–6.2 và Product User Manual mục 3.2
+
+Tập lệnh điều khiển nằm ở lớp LMv2. Adapter radio chịu trách nhiệm xử lý
+lớp bao riêng của WB26 và cấu hình Ra-01SH để trao đổi qua anten.

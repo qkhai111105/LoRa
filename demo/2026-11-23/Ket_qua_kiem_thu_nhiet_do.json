@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-23",
+  "mode": "PHAN_CUNG_THAT_2_WB26_KHONG_MO_PHONG",
+  "checks": {
+    "flash_verified": true,
+    "servo_disabled": true,
+    "adc_ready": true,
+    "samples_valid": true,
+    "one_RF_hop": true,
+    "all_received_samples_acknowledged": true
+  },
+  "samples": 27,
+  "ack_count": 27,
+  "temperature_min_C": 27.74,
+  "temperature_max_C": 28.01,
+  "median_sampling_ms": 5000.0,
+  "gateway_eui": "[DevEUI-1]",
+  "node_eui": "[DevEUI-2]",
+  "hardware": {
+    "servo_enabled": 0,
+    "timer_running": 0,
+    "pwm_channel": 0,
+    "pa8_mode": 3,
+    "adc_ready": 1
+  },
+  "csv": "Du_lieu_nhiet_do_kiem_thu.csv",
+  "log": "temperature_20261123_142552.jsonl",
+  "firmware_sha256": "7879fe5d7474c1bc6078f05b499ee34aacf63fe70474390e5c4dd208d89e07fb"
+}
