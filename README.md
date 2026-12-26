@@ -25,5 +25,5 @@ Ngày 23/12/2026, cả hai node trả ACK và nhiệt độ khi nhận `SAMPLE`.
 ## Báo cáo và tài liệu
 
 - Báo cáo hệ thống, sơ đồ đấu nối và hướng dẫn lệnh AT WB26. [Bao_cao](Bao_cao/) · [PDF lệnh AT WB26](Bao_cao/Huong_dan_lenh_AT_WB26.pdf)
-- Tên tài liệu, phiên bản và đường dẫn nguồn từ hãng phần cứng và thư viện. [Tai_Lieu](Tai_Lieu/)
+- Bản lưu tài liệu thư viện, giấy phép và đường dẫn tải PDF chính hãng. [Tai_Lieu](Tai_Lieu/)
 - Định dạng gói và cơ chế gửi lệnh, nhận ACK và chuyển tiếp. [Đặc tả LMv2](Node1_GateWays/docs/Protocol.md)
