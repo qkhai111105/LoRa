@@ -2,6 +2,8 @@
 
 Danh mục ghi nguồn và phần đã dùng trong hệ thống LoRa Mesh. Xem cách áp dụng các lệnh AT trên bàn thử trong [hướng dẫn WB26 của dự án](../Bao_cao/Huong_dan_lenh_AT_WB26.pdf).
 
+Để thêm một board WB26 hoặc Ra‑01SH vào mạng đang chạy, xem [hướng dẫn thêm node LoRa](Huong_dan_them_node_LoRa.md).
+
 ## Lierda WB26 và WB25
 
 Tài liệu tham chiếu WB26 trên bìa ghi `L-LRNWB26-84DN4-A01 Rev 1.0`. Bản sử dụng trong dự án được đối chiếu với các tài liệu do người dùng cung cấp trong bộ ZIP của hãng.

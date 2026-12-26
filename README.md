@@ -16,6 +16,8 @@ Bộ demo gồm **một gateway WB26 + PC và hai node STM32**. Gateway hiển t
 2. Build riêng từng node và nạp đúng tệp trong thư mục `build/` của node đó qua ST‑LINK. Giữ các tệp nạp và cấu hình mạng trên máy.
 3. Cắm WB26 gateway vào PC rồi chạy `.\Node1_GateWays\Chay_Gateway.cmd --port COM10` trong PowerShell. Thay `COM10` bằng cổng thực tế. Chọn từng node và gửi `SAMPLE` để kiểm tra ACK và số đo mới. [Dashboard cục bộ](http://127.0.0.1:8765/) · [Kịch bản kiểm thử](Node1_GateWays/docs/Kich_ban_demo.md)
 
+Để thêm node dùng cùng loại radio, xem cách cấp ID, build firmware riêng và xác nhận bằng `SAMPLE`. [Hướng dẫn thêm node LoRa](Tai_Lieu/Huong_dan_them_node_LoRa.md)
+
 ## Kết quả kiểm thử
 
 Ngày 23/12/2026, cả hai node trả ACK và nhiệt độ khi nhận `SAMPLE`. Trong lượt kiểm thử relay, gói **588** đi qua hai chặng theo tuyến **Node 3 → Node 2 → Gateway 1**. [Kết quả SAMPLE](Ket_qua_phan_cung/2026-12-23/Ket_qua_SAMPLE_2_node.json) · [Log gói 588](Ket_qua_phan_cung/2026-12-23/Log_goi_588.txt) · [Ma trận nghiệm thu](Node1_GateWays/docs/Ma_tran_nghiem_thu.md)
