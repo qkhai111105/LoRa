@@ -11,8 +11,6 @@ Gateway 1 · WB26 + PC → SQLite → HTTP server → dashboard
 ```
 
 ## Bắt đầu
-
-- **Không có phần cứng.** Mở [mục demo](demo/README.md) để xem ảnh giao diện, kết quả `SAMPLE` trên cả hai node và log gói 588 qua hai chặng.
 - **Có phần cứng.** Dùng [hướng dẫn build và nạp](Huong_dan_build_va_nap.md) để tạo cấu hình cục bộ, build hai firmware, nạp qua ST‑LINK rồi chạy [Chay_Demo.cmd](Chay_Demo.cmd).
 
 ## Cấu trúc thư mục
