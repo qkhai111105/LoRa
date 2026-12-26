@@ -1,4 +1,6 @@
-# Nguồn tài liệu phần cứng và thư viện
+# Tài liệu tham khảo
+
+Danh mục ghi nguồn và phần đã dùng trong hệ thống LoRa Mesh. Xem cách áp dụng các lệnh AT trên bàn thử trong [hướng dẫn WB26 của dự án](../Bao_cao/Huong_dan_lenh_AT_WB26.pdf).
 
 ## Lierda WB26 và WB25
 
